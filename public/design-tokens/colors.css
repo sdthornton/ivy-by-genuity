@@ -435,4 +435,10 @@
   --ivy-color-brand-800: #252DAE;
   /* User-approved override: brand-900 */
   --ivy-color-brand-900: #262E89;
+  /* User-approved override: progress-gradient-start */
+  --ivy-color-progress-gradient-start: oklch(56.8% 0.2369 270);
+  /* User-approved override: progress-gradient-middle */
+  --ivy-color-progress-gradient-middle: oklch(68.82% 0.1634 270.42);
+  /* User-approved override: progress-gradient-end */
+  --ivy-color-progress-gradient-end: oklch(77.3% 0.1754 155.5);
 }

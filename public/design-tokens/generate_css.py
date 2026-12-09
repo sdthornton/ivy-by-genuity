@@ -25,9 +25,13 @@ for family, entry in palette['families'].items():
             raise ValueError(f'Invalid swatch: {family}-{shade}: {value}')
         lines.append(f'  --ivy-color-{family}-{shade}: {value};')
     lines.append('')
+decimal = r'[0-9]+(?:\.[0-9]+)?'
 for name, entry in palette.get('approvedOverrides', {}).items():
-    value = entry['hex']
-    if not re.fullmatch(r'[a-z][a-z0-9-]*', name) or not re.fullmatch(r'#[0-9A-F]{6}', value):
+    value = entry.get('hex', entry.get('oklch', ''))
+    valid_color = re.fullmatch(r'#[0-9A-F]{6}', value) or re.fullmatch(
+        rf'oklch\({decimal}% {decimal} {decimal}\)', value
+    )
+    if not re.fullmatch(r'[a-z][a-z0-9-]*', name) or not valid_color:
         raise ValueError(f'Invalid approved override: {name}: {value}')
     lines.append(f'  /* User-approved override: {name} */')
     lines.append(f'  --ivy-color-{name}: {value};')

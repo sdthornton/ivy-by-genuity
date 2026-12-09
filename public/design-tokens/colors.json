@@ -608,6 +608,18 @@
     "brand-900": {
       "hex": "#262E89",
       "source": "Existing bg-brand-900 utility in 3f_5_e8nhzyiv.css. Explicitly requested for the Assistants in Action opening icon."
+    },
+    "progress-gradient-start": {
+      "oklch": "oklch(56.8% 0.2369 270)",
+      "source": "Explicit user instruction for the Running Now progress gradient."
+    },
+    "progress-gradient-middle": {
+      "oklch": "oklch(68.82% 0.1634 270.42)",
+      "source": "Explicit user instruction for the Running Now progress gradient."
+    },
+    "progress-gradient-end": {
+      "oklch": "oklch(77.3% 0.1754 155.5)",
+      "source": "Explicit user instruction for the Running Now progress gradient."
     }
   }
 }

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Dashboard Design Review | Ivy</title>
+  <link rel="stylesheet" href="../design-tokens/colors.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 100dvh;
+      margin: 0;
+      background: var(--ivy-color-gray-950);
+      color: var(--ivy-color-gray-800);
+      font: .875rem/1.4 system-ui, sans-serif;
+    }
+    .review-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--ivy-color-gray-200);
+      background: var(--ivy-color-gray-25);
+    }
+    .review-bar h1 { margin: 0; font-size: .875rem; font-weight: 600; }
+    .review-options { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .review-group { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .review-group span { margin-inline-end: 4px; color: var(--ivy-color-gray-600); font-size: .75rem; }
+    .review-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 4px 8px;
+      border: 1px solid var(--ivy-color-gray-200);
+      border-radius: 8px;
+      color: inherit;
+      font-size: .75rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .review-bar a:hover { background: var(--ivy-color-gray-100); }
+    .review-bar a[aria-current] {
+      border-color: var(--ivy-color-indigo-200);
+      background: var(--ivy-color-indigo-50);
+      color: var(--ivy-color-indigo-700);
+    }
+    .review-bar a:focus-visible { outline: 2px solid var(--ivy-color-primary); outline-offset: 2px; }
+    .review-data { display: flex; align-items: center; gap: 8px; color: var(--ivy-color-gray-600); font-size: .75rem; }
+    .review-data select {
+      min-height: 32px;
+      padding: 4px 8px;
+      border: 1px solid var(--ivy-color-gray-200);
+      border-radius: 8px;
+      background: var(--ivy-color-gray-25);
+      color: var(--ivy-color-gray-800);
+      font: inherit;
+    }
+    .review-data select:focus-visible { outline: 2px solid var(--ivy-color-primary); outline-offset: 2px; }
+    .review-open svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <header class="review-bar">
+    <h1>Home Dashboard Design Review</h1>
+    <nav class="review-options" aria-label="Dashboard versions">
+      <div class="review-group" role="group" aria-labelledby="review-standard">
+        <span id="review-standard">Standard</span>
+        <a href="home-dashboard.html?layout=standard-wide" target="dashboard-preview" data-preview-title="Standard, wide">1 · Wide</a>
+        <a href="home-dashboard.html?layout=standard-chat" target="dashboard-preview" data-preview-title="Standard, chat width">2 · Chat width</a>
+      </div>
+      <div class="review-group" role="group" aria-labelledby="review-fold">
+        <span id="review-fold">Below the fold</span>
+        <a href="home-dashboard.html" target="dashboard-preview" data-preview-title="Below the fold, current" aria-current="true">3 · Current</a>
+        <a href="home-dashboard.html?layout=fold-chat" target="dashboard-preview" data-preview-title="Below the fold, chat width">4 · Chat width</a>
+      </div>
+    </nav>
+    <label class="review-data">
+      Data
+      <select aria-label="Dashboard data">
+        <option value="full">Full</option>
+        <option value="partial">Partial</option>
+      </select>
+    </label>
+    <a class="review-open" href="home-dashboard.html" target="_blank" rel="noopener">
+      Open full size
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7m0-7-9 9m6 0v6H5V7h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </header>
+  <iframe src="home-dashboard.html" name="dashboard-preview" title="Dashboard preview — Below the fold, current"></iframe>
+  <script>
+    const options = document.querySelector('.review-options');
+    const preview = document.querySelector('iframe');
+    const openFullSize = document.querySelector('.review-open');
+    const dataPicker = document.querySelector('.review-data select');
+
+    function showPreview(option) {
+      const url = new URL(option.href);
+      if (dataPicker.value === 'partial') url.searchParams.set('data', 'partial');
+      preview.src = url.href;
+      preview.title = `Dashboard preview — ${option.dataset.previewTitle}`;
+      openFullSize.href = url.href;
+    }
+
+    options.addEventListener('click', event => {
+      const option = event.target.closest('[data-preview-title]');
+      if (!option || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      options.querySelector('[aria-current]').removeAttribute('aria-current');
+      option.setAttribute('aria-current', 'true');
+      showPreview(option);
+    });
+    dataPicker.addEventListener('change', () => showPreview(options.querySelector('[aria-current]')));
+  </script>
+</body>
+</html>
