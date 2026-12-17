@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home | Ivy</title>
   <script>
-    const layout = new URLSearchParams(location.search).get('layout');
-    if (['standard-wide', 'standard-chat', 'fold-chat'].includes(layout)) {
-      document.documentElement.dataset.dashboardLayout = layout;
-    }
+    const params = new URLSearchParams(location.search);
+    const position = params.get('position');
+    document.documentElement.dataset.dashboardLayout = params.get('layout') === 'standard-chat' ? 'standard-chat' : 'standard-wide';
+    document.documentElement.dataset.dashboardPosition = ['above', 'below', 'switcher', 'inline-tabs'].includes(position) ? position : 'inline-dropdown';
+    document.documentElement.dataset.homeMode = 'chat';
   </script>
   <link rel="stylesheet" href="../3f_5_e8nhzyiv.css">
   <link rel="stylesheet" href="../1m_mig6az7pkz.css">
@@ -38,8 +39,21 @@
     <symbol id="home-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
     <symbol id="home-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="home-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="home-chevrons-up-down" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></symbol>
+    <symbol id="home-sort" viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h4M17 6v12m-3-3 3 3 3-3"/></symbol>
+    <symbol id="home-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z"/></symbol>
     <symbol id="home-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
     <symbol id="home-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18m-8 0v10"/></symbol>
+    <symbol id="home-expand" viewBox="0 0 24 24" stroke="none">
+      <path d="M11.9997 7.25C12.4139 7.25 12.7497 7.58579 12.7497 8V16C12.7497 16.4142 12.4139 16.75 11.9997 16.75C11.5856 16.7498 11.2497 16.4141 11.2497 16V8C11.2497 7.58589 11.5856 7.25016 11.9997 7.25Z" fill="currentColor"/>
+      <path d="M5.04755 8.6416C5.34037 8.34878 5.81518 8.34892 6.10809 8.6416C6.40099 8.93449 6.40099 9.40926 6.10809 9.70215L4.56024 11.25H8.99969C9.41391 11.25 9.74969 11.5858 9.74969 12C9.74969 12.4142 9.41391 12.75 8.99969 12.75H4.56024L6.10809 14.2979C6.40099 14.5907 6.40099 15.0665 6.10809 15.3594C5.81526 15.6519 5.34036 15.6519 5.04755 15.3594L2.21942 12.5303C2.10667 12.4174 2.03727 12.2778 2.01141 12.1318C2.00383 12.089 1.99969 12.045 1.99969 12C1.99969 11.9543 2.00456 11.9097 2.01239 11.8662C2.01321 11.8617 2.01344 11.8571 2.01434 11.8525C2.01693 11.8396 2.02184 11.8272 2.02509 11.8145C2.0401 11.7557 2.064 11.6999 2.09344 11.6455C2.10727 11.62 2.11982 11.594 2.13641 11.5703C2.16101 11.5353 2.18814 11.501 2.21942 11.4697L5.04755 8.6416Z" fill="currentColor"/>
+      <path d="M17.8913 8.6416C18.1841 8.34878 18.6589 8.34892 18.9518 8.6416L21.78 11.4697C21.8327 11.5225 21.8732 11.583 21.9069 11.6455C21.919 11.6678 21.9323 11.6893 21.9421 11.7129C21.9496 11.731 21.9536 11.7501 21.9597 11.7686C21.9835 11.8418 21.9997 11.9188 21.9997 12C21.9997 12.0809 21.9833 12.1575 21.9597 12.2305C21.9537 12.249 21.9495 12.268 21.9421 12.2861C21.934 12.3056 21.9224 12.3232 21.9128 12.3418C21.8781 12.409 21.8363 12.4739 21.78 12.5303L18.9518 15.3594C18.659 15.6519 18.1841 15.6519 17.8913 15.3594C17.5984 15.0665 17.5984 14.5907 17.8913 14.2979L19.4391 12.75H14.9997C14.5856 12.7498 14.2497 12.4141 14.2497 12C14.2497 11.5859 14.5856 11.2502 14.9997 11.25H19.4391L17.8913 9.70215C17.5986 9.40927 17.5986 8.93443 17.8913 8.6416Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="home-collapse" viewBox="0 0 24 24" stroke="none">
+      <path d="M12 7.25C11.5858 7.25 11.25 7.58579 11.25 8V16C11.25 16.4142 11.5858 16.75 12 16.75C12.4142 16.75 12.75 16.4142 12.75 16V8C12.75 7.58579 12.4142 7.25 12 7.25Z" fill="currentColor"/>
+      <path d="M5.6418 8.64154C5.93469 8.34865 6.40957 8.34865 6.70246 8.64155L9.53063 11.4697C9.67129 11.6104 9.7503 11.8011 9.7503 12C9.7503 12.199 9.67128 12.3897 9.53063 12.5304L6.70221 15.3588C6.40931 15.6517 5.93444 15.6517 5.64154 15.3588C5.34865 15.0659 5.34865 14.591 5.64155 14.2981L7.18969 12.75L2.75 12.75C2.33579 12.75 2 12.4142 2 12C2 11.5858 2.33579 11.25 2.75 11.25L7.1896 11.25L5.6418 9.70221C5.34891 9.40931 5.34891 8.93444 5.6418 8.64154Z" fill="currentColor"/>
+      <path d="M18.3587 8.64154C18.6516 8.93444 18.6516 9.40931 18.3587 9.7022L16.8109 11.25L21.25 11.25C21.6642 11.25 22 11.5858 22 12C22 12.4142 21.6642 12.75 21.25 12.75L16.8103 12.75L18.3585 14.2981C18.6513 14.591 18.6513 15.0659 18.3585 15.3588C18.0656 15.6517 17.5907 15.6517 17.2978 15.3588L14.4696 12.5306C14.3089 12.3699 14.2364 12.1545 14.252 11.9443C14.266 11.7535 14.3514 11.5825 14.4816 11.458L17.2981 8.64155C17.5909 8.34865 18.0658 8.34865 18.3587 8.64154Z" fill="currentColor"/>
+    </symbol>
     <symbol id="home-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/></symbol>
     <symbol id="home-resize" viewBox="0 0 24 24"><path d="M6 18 18 6M12 18l6-6m0 6h.01"/></symbol>
     <symbol id="home-external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-9 9m6 0v6H5V7h6"/></symbol>
@@ -67,16 +81,13 @@
   </svg>
   <div class="home-review-switcher" hidden>
     <label>
-      <span>Layout</span>
-      <select aria-label="Dashboard design review layout" data-review-layout>
-        <optgroup label="Standard">
-          <option value="standard-wide">1 · Wide</option>
-          <option value="standard-chat">2 · Chat width</option>
-        </optgroup>
-        <optgroup label="Below the fold">
-          <option value="" selected>3 · Current</option>
-          <option value="fold-chat">4 · Chat width</option>
-        </optgroup>
+      <span>View</span>
+      <select aria-label="Dashboard position" data-review-position>
+        <option value="above">Above the fold</option>
+        <option value="below">Below the fold</option>
+        <option value="switcher">Switcher</option>
+        <option value="inline-dropdown" selected>Inline with dropdown</option>
+        <option value="inline-tabs">Inline with tabs</option>
       </select>
     </label>
     <label>
@@ -217,187 +228,216 @@
     </nav>
     <span class="home-avatar" aria-label="Samuel Thornton">ST</span>
   </aside>
-  <main class="home-surface">
-    <div class="home-content">
-      <div class="home-landing" id="ask-ivy">
-        <header class="home-hero">
-          <h1>Good afternoon, <span>Samuel!</span></h1>
-          <p>How can I help your IT work today?</p>
-          <form class="home-composer">
-            <img src="../assets/ivy-stars-light.svg" alt="">
-            <input id="home-question" name="question" aria-label="Ask Ivy anything" placeholder="Ask Ivy anything…" required>
-            <button type="submit" aria-label="Send message"><svg aria-hidden="true"><use href="#home-arrow"/></svg></button>
-          </form>
-          <div class="home-shortcuts" aria-label="Quick actions">
-            <details id="home-prompts">
-              <summary><svg aria-hidden="true"><use href="#home-prompt"/></svg>Prompts</summary>
-              <div class="home-menu">
-                <button type="button" data-prompt="Find unhealthy devices">Find unhealthy devices</button>
-                <button type="button" data-prompt="Summarize changes to privileged accounts">Summarize changes to privileged accounts</button>
-              </div>
-            </details>
-            <a href="assistants.html"><svg class="home-assistant-icon" aria-hidden="true"><use href="#home-assistants"/></svg>Assistants</a>
-            <a href="workflows.html"><svg aria-hidden="true"><use href="#home-workflows"/></svg>Workflows</a>
-            <a href="#your-sources"><svg aria-hidden="true"><use href="#home-sources"/></svg>Sources</a>
-            <button type="button" id="home-web" aria-pressed="false"><svg aria-hidden="true"><use href="#home-globe"/></svg>Search the Web</button>
-          </div>
-        </header>
+  <main class="home-main">
+    <div class="home-mode-bar">
+      <div class="home-mode-switch" role="group" aria-label="Home mode">
+        <button type="button" class="font-medium" data-home-mode-option="chat" aria-controls="home-intro" aria-pressed="true">Chat Mode</button>
+        <button type="button" class="font-medium" data-home-mode-option="overview" aria-controls="home-dashboard-content" aria-pressed="false">Overview</button>
       </div>
-      <header class="home-dashboard-preview border">
-        <div class="home-dashboard-actions">
-          <h2><a class="home-dashboard-link" href="#home-dashboard-views">Your Dashboard</a></h2>
-          <a class="home-dashboard-arrow" href="#ask-ivy" aria-label="Back to chat" aria-describedby="home-tip-up" inert><svg aria-hidden="true"><use href="#home-chevron"/></svg></a>
-          <a class="home-dashboard-arrow" href="#home-dashboard-views" aria-label="View dashboard" aria-describedby="home-tip-down"><svg aria-hidden="true"><use href="#home-chevron"/></svg></a>
-        </div>
-        <div class="home-dashboard-signals">
-          <a class="home-dashboard-signal home-dashboard-critical" href="#home-attention" data-show-now hidden>
-            <svg aria-hidden="true"><use href="#home-alert"/></svg><span data-preview-critical></span>
-          </a>
-          <a class="home-dashboard-signal" href="#home-running" data-show-now hidden>
-            <svg aria-hidden="true"><use href="#home-clock"/></svg><span data-preview-running></span>
-          </a>
-          <a class="home-dashboard-signal" href="#your-sources" hidden>
-            <svg aria-hidden="true"><use href="#home-sources"/></svg><span data-preview-sources></span>
-          </a>
-        </div>
-      </header>
-      <div class="home-dashboard-body border">
-        <div class="home-board-toolbar" id="home-dashboard-views" tabindex="-1">
-          <div class="home-tabs" role="tablist" aria-label="Dashboard views">
-            <button type="button" role="tab" id="home-tab-happening" data-home-tab="happening" aria-controls="home-panel-happening" aria-describedby="home-tip-happening" aria-selected="true">
-              <svg class="home-tab-icon" aria-hidden="true"><use href="#home-tab-pulse"/></svg><span>At a Glance</span>
-            </button>
-            <button type="button" role="tab" id="home-tab-resume" data-home-tab="resume" aria-controls="home-panel-resume" aria-describedby="home-tip-resume" aria-selected="false" tabindex="-1">
-              <svg class="home-tab-icon" aria-hidden="true"><use href="#home-tab-history"/></svg><span>My Work</span>
-            </button>
-            <button type="button" role="tab" id="home-tab-team" data-home-tab="team" aria-controls="home-panel-team" aria-describedby="home-tip-team" aria-selected="false" tabindex="-1">
-              <svg class="home-tab-icon" aria-hidden="true"><use href="#home-tab-team-activity"/></svg><span>Team Activity</span>
-            </button>
-          </div>
-          <div class="home-layout-actions">
-            <button type="button" class="home-layout-button" data-reset-layout hidden>Reset layout</button>
-            <button type="button" class="home-layout-button" data-edit-layout aria-pressed="false">
-              <svg aria-hidden="true"><use href="#home-layout"/></svg><span>Edit layout</span>
-            </button>
-          </div>
-        </div>
-        <p class="home-layout-help" id="home-layout-help" hidden>Use the top handle to move a card or the bottom corner to resize it. Both handles work with arrow keys.</p>
-        <p class="sr-only" role="status" data-layout-status></p>
-        <div class="home-dashboard-panel" id="home-panel-happening" role="tabpanel" aria-labelledby="home-tab-happening">
-          <dl class="home-metrics" data-home-metrics="happening"></dl>
-          <div class="home-board">
-            <section class="home-card home-board-primary" id="home-attention" tabindex="-1" data-home-card="attention" data-board-width="5" data-span="2"></section>
-            <section class="home-card home-findings-card" data-widget="findings" data-board-width="7" aria-labelledby="home-findings-heading">
-              <h2 class="home-card-heading" id="home-findings-heading"><svg aria-hidden="true"><use href="#home-chart-bars"/></svg>Findings opened vs. resolved</h2>
-              <div data-findings-placeholder hidden></div>
-              <div data-findings-chart>
-                <div class="home-chart-summary">
-                  <p><strong data-findings-net></strong><span>net change in open findings <span class="home-meta-separator">·</span> Last 7 days</span></p>
-                  <button type="button" class="home-findings-critical" data-findings-critical></button>
+    </div>
+    <div class="home-surface">
+      <div class="home-content">
+        <div class="home-intro" id="home-intro" tabindex="-1">
+          <div class="home-intro-content">
+            <div class="home-landing" id="ask-ivy">
+              <header class="home-hero">
+                <h1>Good afternoon, <span>Samuel!</span></h1>
+                <p>How can I help your IT work today?</p>
+                <form class="home-composer">
+                  <img src="../assets/ivy-stars-light.svg" alt="">
+                  <input id="home-question" name="question" aria-label="Ask Ivy anything" placeholder="Ask Ivy anything…" required>
+                  <button type="submit" aria-label="Send message"><svg aria-hidden="true"><use href="#home-arrow"/></svg></button>
+                </form>
+                <div class="home-shortcuts" aria-label="Quick actions">
+                  <details id="home-prompts">
+                    <summary><svg aria-hidden="true"><use href="#home-prompt"/></svg>Prompts</summary>
+                    <div class="home-menu">
+                      <button type="button" data-prompt="Find unhealthy devices">Find unhealthy devices</button>
+                      <button type="button" data-prompt="Summarize changes to privileged accounts">Summarize changes to privileged accounts</button>
+                    </div>
+                  </details>
+                  <a href="assistants.html"><svg class="home-assistant-icon" aria-hidden="true"><use href="#home-assistants"/></svg>Assistants</a>
+                  <a href="workflows.html"><svg aria-hidden="true"><use href="#home-workflows"/></svg>Workflows</a>
+                  <a href="#your-sources"><svg aria-hidden="true"><use href="#home-sources"/></svg>Sources</a>
+                  <button type="button" id="home-web" aria-pressed="false"><svg aria-hidden="true"><use href="#home-globe"/></svg>Search the Web</button>
                 </div>
-                <div class="home-findings-plot">
-                  <div class="home-findings-axis" aria-hidden="true" data-findings-axis></div>
-                  <div class="home-findings-days" role="group" aria-label="Daily opened and resolved findings" data-findings-days></div>
-                </div>
-                <ul class="home-findings-legend" aria-label="Chart legend">
-                  <li><span data-findings-series="opened"></span>Opened</li>
-                  <li><span data-findings-series="critical"></span>Critical opened</li>
-                  <li><span data-findings-series="resolved"></span>Resolved</li>
-                </ul>
-              </div>
-            </section>
-            <section class="home-card" id="home-running" tabindex="-1" data-home-card="running" data-board-width="7"></section>
-            <section class="home-card home-activity" data-widget="activity" data-board-width="5" data-span="2" aria-labelledby="home-activity-heading">
-              <h2 class="home-card-heading" id="home-activity-heading"><svg aria-hidden="true"><use href="#home-clock"/></svg>Activity</h2>
-              <div class="home-tabs home-activity-tabs" role="tablist" aria-label="Activity views">
-                <button type="button" role="tab" id="home-activity-tab-recent" aria-label="Recent Activity" aria-controls="home-activity-recent" aria-selected="true">Recent</button>
-                <button type="button" role="tab" id="home-activity-tab-favorites" aria-controls="home-activity-favorites" aria-selected="false" tabindex="-1">Favorites</button>
-                <button type="button" role="tab" id="home-activity-tab-completed" aria-controls="home-activity-completed" aria-selected="false" tabindex="-1">Completed</button>
-                <button type="button" role="tab" id="home-activity-tab-scheduled" aria-controls="home-activity-scheduled" aria-selected="false" tabindex="-1">Scheduled</button>
-                <button type="button" role="tab" id="home-activity-tab-recommended" aria-controls="home-activity-recommended" aria-selected="false" tabindex="-1">Recommended</button>
-              </div>
-              <div id="home-activity-recent" role="tabpanel" aria-labelledby="home-activity-tab-recent" data-home-activity="recent"></div>
-              <div id="home-activity-favorites" role="tabpanel" aria-labelledby="home-activity-tab-favorites" data-home-activity="favorites" hidden></div>
-              <div id="home-activity-completed" role="tabpanel" aria-labelledby="home-activity-tab-completed" data-home-activity="completed" hidden></div>
-              <div id="home-activity-scheduled" role="tabpanel" aria-labelledby="home-activity-tab-scheduled" data-home-activity="scheduled" hidden></div>
-              <div id="home-activity-recommended" role="tabpanel" aria-labelledby="home-activity-tab-recommended" data-home-activity="recommended" hidden></div>
-            </section>
-            <section class="home-card home-coverage" data-widget="coverage" data-board-width="4" aria-labelledby="home-coverage-heading">
-              <h2 class="home-card-heading" id="home-coverage-heading"><svg class="home-assistant-icon" aria-hidden="true"><use href="#home-assistants"/></svg>Assistant Coverage</h2>
-              <p class="home-coverage-intro">Latest completed checks</p>
-              <div class="home-coverage-grid" data-coverage></div>
-            </section>
-            <section class="home-card home-sources" data-widget="sources" data-board-width="3" id="your-sources" aria-labelledby="home-sources-heading">
-              <header class="home-source-heading">
-                <span class="home-tile"><svg aria-hidden="true"><use href="#home-sources"/></svg></span>
-                <div><h2 id="home-sources-heading">Your Sources</h2><p data-source-summary></p></div>
               </header>
-              <ul class="home-source-list">
-                <li><button type="button" data-source="Avanan" data-status="Sync needs attention" aria-label="Avanan, sync needs attention" title="Avanan"><img src="../assets/avanan.svg" alt=""><span class="home-source-status home-source-warning"><svg aria-hidden="true"><use href="#home-alert"/></svg></span></button></li>
-                <li><button type="button" data-source="Microsoft 365" data-status="Synced" aria-label="Microsoft 365, synced" title="Microsoft 365"><img src="../assets/microsoft-365.svg" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
-                <li><button type="button" data-source="Cisco Meraki" data-status="Synced" aria-label="Cisco Meraki, synced" title="Cisco Meraki"><img src="assistant-creation/src/assets/integrations/cisco-meraki.png" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
-                <li><button type="button" data-source="Sophos" data-status="Synced" aria-label="Sophos, synced" title="Sophos"><img src="assistant-creation/src/assets/integrations/sophos.png" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
-                <li><button type="button" data-source="Intune" data-status="Synced" aria-label="Intune, synced" title="Intune"><img src="components/assets/intune.svg" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
-                <li><button type="button" data-source="Kaseya VSA" data-status="Synced" aria-label="Kaseya VSA, synced" title="Kaseya VSA"><img src="../assets/kaseya-vsa.svg" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
-                <li hidden><button class="home-more-sources" type="button" data-more-sources><span data-more-source-count></span><span>more</span></button></li>
-                <li><button class="home-add-source" type="button" data-add-source aria-label="Browse sources" title="Browse sources"><svg aria-hidden="true"><use href="#home-plus"/></svg></button></li>
-              </ul>
-              <div class="home-source-guidance" data-source-guidance hidden>
-                <p>Connect more sources to expand what Ivy can check.</p>
-                <button type="button" class="home-empty-action" data-add-source>Add a source<svg aria-hidden="true"><use href="#home-arrow"/></svg></button>
-              </div>
+            </div>
+            <section class="home-card home-continue" aria-labelledby="home-continue-heading" hidden>
+              <h2 class="home-card-heading flex items-center font-medium" id="home-continue-heading"><svg aria-hidden="true"><use href="#home-clock"/></svg>Continue where you left off</h2>
+              <div class="home-continue-item"></div>
             </section>
-            <section class="home-card" data-home-card="changes" data-board-width="4"></section>
           </div>
         </div>
-        <div class="home-dashboard-panel" id="home-panel-resume" role="tabpanel" aria-labelledby="home-tab-resume" hidden>
-          <dl class="home-metrics" data-home-metrics="resume"></dl>
-          <div class="home-board">
-            <section class="home-card home-board-primary" data-home-card="resume" data-span="2"></section>
-            <section class="home-card" data-widget="review-age" aria-labelledby="home-review-age-heading">
-              <h2 class="home-card-heading" id="home-review-age-heading"><svg aria-hidden="true"><use href="#home-chart-bars"/></svg>Your Review Queue by Age</h2>
-              <div class="home-chart-summary"><p><strong data-review-total></strong><span>waiting for your review</span></p></div>
-              <div class="home-review-ages" role="group" aria-label="Review queue age groups" data-review-ages></div>
-            </section>
-            <section class="home-card" data-home-card="waiting"></section>
-            <section class="home-card" data-home-card="favorites"></section>
-            <section class="home-card" data-home-card="upcoming"></section>
+        <div class="home-dashboard-body" id="home-dashboard-content">
+          <div class="home-board-toolbar-shell">
+            <div class="home-board-toolbar" id="home-dashboard-views" tabindex="-1" data-scroll-state="start">
+              <button type="button" class="home-preview-up" aria-label="Back to chat">
+                <svg aria-hidden="true"><use href="#home-chevron"/></svg>
+              </button>
+              <button type="button" class="home-preview-scroll" aria-label="Scroll to dashboard">
+                <svg aria-hidden="true"><use href="#home-chevron"/></svg>
+              </button>
+              <div class="home-dashboard-nav">
+                <button type="button" class="home-view-toggle" aria-expanded="false" aria-controls="home-view-menu">
+                  <span class="sr-only">Dashboard view</span>
+                  <span data-view-icon><svg class="home-tab-icon" aria-hidden="true"><use href="#home-tab-pulse"/></svg></span>
+                  <span data-view-name>At a Glance</span>
+                  <svg class="home-view-indicator" aria-hidden="true"><use href="#home-chevrons-up-down"/></svg>
+                </button>
+                <div class="home-view-menu" id="home-view-menu">
+                  <div class="home-tabs home-view-options" role="tablist" aria-label="Dashboard views">
+                    <button type="button" role="tab" id="home-tab-happening" data-home-view="happening" aria-controls="home-panel-happening" aria-describedby="home-tip-happening" aria-selected="true">
+                      <svg class="home-tab-icon" aria-hidden="true"><use href="#home-tab-pulse"/></svg><span>At a Glance</span>
+                    </button>
+                    <button type="button" role="tab" id="home-tab-resume" data-home-view="resume" aria-controls="home-panel-resume" aria-describedby="home-tip-resume" aria-selected="false" tabindex="-1">
+                      <svg class="home-tab-icon" aria-hidden="true"><use href="#home-tab-history"/></svg><span>My Work</span>
+                    </button>
+                    <button type="button" role="tab" id="home-tab-team" data-home-view="team" aria-controls="home-panel-team" aria-describedby="home-tip-team" aria-selected="false" tabindex="-1">
+                      <svg class="home-tab-icon" aria-hidden="true"><use href="#home-tab-team-activity"/></svg><span>Team Activity</span>
+                    </button>
+                  </div>
+                  <button type="button" class="home-manage-views" aria-haspopup="dialog" aria-controls="home-view-manager" aria-describedby="home-tip-manage">
+                    <svg aria-hidden="true"><use href="#home-plus"/></svg><span>Manage views</span>
+                  </button>
+                </div>
+              </div>
+              <div class="home-layout-actions">
+                <button type="button" class="home-layout-button" data-reset-layout hidden>Reset layout</button>
+                <button type="button" class="home-layout-button" data-edit-layout aria-label="Edit layout" aria-describedby="home-tip-edit-layout" aria-pressed="false">
+                  <svg aria-hidden="true"><use href="#home-layout"/></svg><span>Edit layout</span>
+                </button>
+                <button type="button" class="home-layout-button" data-dashboard-width aria-label="Collapse dashboard" aria-controls="home-dashboard-content" aria-describedby="home-tip-width">
+                  <svg aria-hidden="true"><use href="#home-collapse"/></svg>
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="home-dashboard-panel" id="home-panel-team" role="tabpanel" aria-labelledby="home-tab-team" hidden>
-          <dl class="home-metrics" data-home-metrics="team"></dl>
-          <div class="home-board">
-            <section class="home-card home-team-activity" data-widget="team-activity" data-span="2" aria-labelledby="home-team-activity-heading">
-              <h2 class="home-card-heading" id="home-team-activity-heading"><svg aria-hidden="true"><use href="#home-chart-bars"/></svg>Team Activity This Week</h2>
-              <div class="home-chart-summary"><p>Last 7 days</p></div>
-              <div class="home-team-plot" role="group" aria-label="Daily team activity by type">
-                <div class="home-team-lanes" aria-hidden="true" data-team-lanes></div>
-                <div class="home-team-days" data-team-days></div>
-              </div>
-            </section>
-            <section class="home-card" data-widget="assistant-health" aria-labelledby="home-assistant-health-heading">
-              <h2 class="home-card-heading" id="home-assistant-health-heading"><svg class="home-assistant-icon" aria-hidden="true"><use href="#home-assistants"/></svg>Shared Assistants Health</h2>
-              <div data-assistant-health-placeholder hidden></div>
-              <div data-assistant-health-chart>
-                <div class="home-chart-summary"><p>Current status of workspace assistants</p></div>
-                <div class="home-assistant-health-bar" role="group" aria-label="Workspace assistants by status" data-assistant-health-bar></div>
-                <ul class="home-assistant-health-legend" aria-hidden="true" data-assistant-health-legend></ul>
-              </div>
-            </section>
-            <section class="home-card" data-home-card="shared" data-span="2"></section>
-            <section class="home-card" data-home-card="outgoing"></section>
-            <section class="home-card" data-home-card="team" data-span="3"></section>
+          <p class="home-layout-help" id="home-layout-help" hidden>Use the top handle to move a card or the bottom corner to resize it. Both handles work with arrow keys.</p>
+          <p class="sr-only" role="status" data-layout-status></p>
+          <p class="home-views-empty" data-views-empty hidden>All dashboard views are hidden.</p>
+          <div class="home-dashboard-panel" id="home-panel-happening" role="tabpanel" aria-labelledby="home-tab-happening" tabindex="0">
+            <div class="home-board home-board-packed">
+              <section class="home-card home-board-primary" id="home-attention" tabindex="-1" data-home-card="attention" data-board-width="6" data-board-column="1" data-board-height="208" data-span="2"></section>
+              <section class="home-card" data-home-card="changes" data-board-width="6" data-board-column="7" data-board-height="208" data-span="2"></section>
+              <section class="home-card home-activity" data-widget="activity" data-board-width="8" data-board-column="1" data-board-height="512" data-span="3" aria-labelledby="home-activity-heading">
+                <h2 class="home-card-heading flex items-center font-medium" id="home-activity-heading"><svg aria-hidden="true"><use href="#home-clock"/></svg>Activity</h2>
+                <div class="home-activity-toolbar">
+                  <div class="home-tabs home-activity-tabs" role="tablist" aria-label="Activity views">
+                    <button type="button" role="tab" id="home-activity-tab-recent" aria-label="Recent Activity" aria-controls="home-activity-recent" aria-selected="true">Recent</button>
+                    <button type="button" role="tab" id="home-activity-tab-favorites" aria-controls="home-activity-favorites" aria-selected="false" tabindex="-1">Favorites</button>
+                    <button type="button" role="tab" id="home-activity-tab-completed" aria-controls="home-activity-completed" aria-selected="false" tabindex="-1">Completed</button>
+                    <button type="button" role="tab" id="home-activity-tab-scheduled" aria-controls="home-activity-scheduled" aria-selected="false" tabindex="-1">Scheduled</button>
+                    <button type="button" role="tab" id="home-activity-tab-recommended" aria-controls="home-activity-recommended" aria-selected="false" tabindex="-1">Recommended</button>
+                  </div>
+                  <div class="home-activity-controls">
+                    <label class="home-activity-select">
+                      <svg aria-hidden="true"><use href="#home-sort"/></svg>
+                      <select class="home-layout-button" aria-label="Sort activity" data-activity-sort>
+                        <option value="newest">Most recent</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="title">Title A–Z</option>
+                      </select>
+                    </label>
+                    <label class="home-activity-select">
+                      <svg aria-hidden="true"><use href="#home-filter"/></svg>
+                      <select class="home-layout-button" aria-label="Filter activity" data-activity-filter>
+                        <option value="all">All activity</option>
+                        <option value="runs">Running &amp; pending</option>
+                        <option value="chat">Chats</option>
+                        <option value="prompt">Prompts</option>
+                        <option value="workflows">Workflows</option>
+                        <option value="assistants">Assistants</option>
+                        <option value="folder">Collections</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+                <div id="home-activity-recent" role="tabpanel" aria-labelledby="home-activity-tab-recent" data-home-activity="recent"></div>
+                <div id="home-activity-favorites" role="tabpanel" aria-labelledby="home-activity-tab-favorites" data-home-activity="favorites" hidden></div>
+                <div id="home-activity-completed" role="tabpanel" aria-labelledby="home-activity-tab-completed" data-home-activity="completed" hidden></div>
+                <div id="home-activity-scheduled" role="tabpanel" aria-labelledby="home-activity-tab-scheduled" data-home-activity="scheduled" hidden></div>
+                <div id="home-activity-recommended" role="tabpanel" aria-labelledby="home-activity-tab-recommended" data-home-activity="recommended" hidden></div>
+              </section>
+              <section class="home-card home-sources" data-widget="sources" data-board-width="4" data-board-column="9" data-board-height="160" data-span="2" id="your-sources" aria-labelledby="home-sources-heading">
+                <header class="home-source-heading flex items-center">
+                  <span class="home-tile"><svg aria-hidden="true"><use href="#home-sources"/></svg></span>
+                  <div><h2 class="font-medium" id="home-sources-heading">Your Sources</h2><p data-source-summary></p></div>
+                </header>
+                <ul class="home-source-list">
+                  <li><button type="button" data-source="Avanan" data-status="Sync needs attention" aria-label="Avanan, sync needs attention" title="Avanan"><img src="../assets/avanan.svg" alt=""><span class="home-source-status home-source-warning"><svg aria-hidden="true"><use href="#home-alert"/></svg></span></button></li>
+                  <li><button type="button" data-source="Microsoft 365" data-status="Synced" aria-label="Microsoft 365, synced" title="Microsoft 365"><img src="../assets/microsoft-365.svg" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
+                  <li><button type="button" data-source="Cisco Meraki" data-status="Synced" aria-label="Cisco Meraki, synced" title="Cisco Meraki"><img src="assistant-creation/src/assets/integrations/cisco-meraki.png" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
+                  <li><button type="button" data-source="Sophos" data-status="Synced" aria-label="Sophos, synced" title="Sophos"><img src="assistant-creation/src/assets/integrations/sophos.png" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
+                  <li><button type="button" data-source="Intune" data-status="Synced" aria-label="Intune, synced" title="Intune"><img src="components/assets/intune.svg" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
+                  <li><button type="button" data-source="Kaseya VSA" data-status="Synced" aria-label="Kaseya VSA, synced" title="Kaseya VSA"><img src="../assets/kaseya-vsa.svg" alt=""><span class="home-source-status"><svg aria-hidden="true"><use href="#home-check"/></svg></span></button></li>
+                  <li hidden><button class="home-more-sources" type="button" data-more-sources><span data-more-source-count></span><span>more</span></button></li>
+                  <li><button class="home-add-source" type="button" data-add-source aria-label="Browse sources" title="Browse sources"><svg aria-hidden="true"><use href="#home-plus"/></svg></button></li>
+                </ul>
+                <div class="home-source-guidance" data-source-guidance hidden>
+                  <p>Connect more sources to expand what Ivy can check.</p>
+                  <button type="button" class="home-empty-action" data-add-source>Add a source<svg aria-hidden="true"><use href="#home-arrow"/></svg></button>
+                </div>
+              </section>
+              <section class="home-card home-coverage" data-widget="coverage" data-board-width="4" data-board-column="9" data-board-height="176" data-span="2" aria-labelledby="home-coverage-heading">
+                <h2 class="home-card-heading flex items-center font-medium" id="home-coverage-heading"><svg class="home-assistant-icon" aria-hidden="true"><use href="#home-assistants"/></svg>Assistant Coverage</h2>
+                <p class="home-coverage-intro">Latest completed checks</p>
+                <div class="home-coverage-grid" data-coverage></div>
+              </section>
+            </div>
+          </div>
+          <div class="home-dashboard-panel" id="home-panel-resume" role="tabpanel" aria-labelledby="home-tab-resume" tabindex="0" hidden>
+            <div class="home-board">
+              <section class="home-card home-board-primary" data-home-card="resume" data-span="2"></section>
+              <section class="home-card" data-widget="review-age" aria-labelledby="home-review-age-heading">
+                <h2 class="home-card-heading flex items-center font-medium" id="home-review-age-heading"><svg aria-hidden="true"><use href="#home-chart-bars"/></svg>Your Review Queue by Age</h2>
+                <div class="home-chart-summary"><p><strong data-review-total></strong><span>waiting for your review</span></p></div>
+                <div class="home-review-ages" role="group" aria-label="Review queue age groups" data-review-ages></div>
+              </section>
+              <section class="home-card" data-home-card="waiting"></section>
+              <section class="home-card" data-home-card="favorites"></section>
+              <section class="home-card" data-home-card="upcoming"></section>
+              <section class="home-card" data-home-card="shared" data-span="2"></section>
+              <section class="home-card" data-home-card="outgoing"></section>
+            </div>
+          </div>
+          <div class="home-dashboard-panel" id="home-panel-team" role="tabpanel" aria-labelledby="home-tab-team" tabindex="0" hidden>
+            <div class="home-board">
+              <section class="home-card home-metrics-widget" data-widget="team-summary" data-span="3" aria-labelledby="home-team-summary-heading">
+                <h2 class="sr-only" id="home-team-summary-heading">Team Activity Summary</h2>
+                <dl class="home-metrics"></dl>
+              </section>
+              <section class="home-card home-team-activity" data-widget="team-activity" data-span="2" aria-labelledby="home-team-activity-heading">
+                <h2 class="home-card-heading flex items-center font-medium" id="home-team-activity-heading"><svg aria-hidden="true"><use href="#home-chart-bars"/></svg>Team Activity This Week</h2>
+                <div class="home-chart-summary"><p>Last 7 days</p></div>
+                <div class="home-team-plot" role="group" aria-label="Daily workflow runs, findings reviewed, and collection updates by teammates">
+                  <div class="home-team-lanes" aria-hidden="true" data-team-lanes></div>
+                  <div class="home-team-days" data-team-days></div>
+                </div>
+              </section>
+              <section class="home-card" data-widget="assistant-health" aria-labelledby="home-assistant-health-heading">
+                <h2 class="home-card-heading flex items-center font-medium" id="home-assistant-health-heading"><svg class="home-assistant-icon" aria-hidden="true"><use href="#home-assistants"/></svg>Shared Assistants Health</h2>
+                <div data-assistant-health-placeholder hidden></div>
+                <div data-assistant-health-chart>
+                  <div class="home-chart-summary"><p>Current status of workspace assistants</p></div>
+                  <div class="home-assistant-health-bar" role="group" aria-label="Workspace assistants by status" data-assistant-health-bar></div>
+                  <ul class="home-assistant-health-legend" aria-hidden="true" data-assistant-health-legend></ul>
+                </div>
+              </section>
+              <section class="home-card" data-home-card="team" data-span="3"></section>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </main>
   </div>
-  <span class="home-dashboard-tooltip" id="home-tip-up" role="tooltip" hidden>Return to the chat input</span>
-  <span class="home-dashboard-tooltip" id="home-tip-down" role="tooltip" hidden>Jump to the dashboard</span>
   <span class="home-dashboard-tooltip" id="home-tip-happening" role="tooltip" hidden>See urgent findings, running workflows, and source health.</span>
-  <span class="home-dashboard-tooltip" id="home-tip-resume" role="tooltip" hidden>Pick up unfinished work and see what’s ready for review.</span>
-  <span class="home-dashboard-tooltip" id="home-tip-team" role="tooltip" hidden>See what’s been shared and what your team has published.</span>
+  <span class="home-dashboard-tooltip" id="home-tip-resume" role="tooltip" hidden>Pick up unfinished work, see what’s ready for review, and find shared items.</span>
+  <span class="home-dashboard-tooltip" id="home-tip-team" role="tooltip" hidden>See what teammates ran, reviewed, and updated, plus shared assistant health.</span>
+  <span class="home-dashboard-tooltip" id="home-tip-manage" role="tooltip" hidden>Create a custom view or choose which views to show.</span>
+  <span class="home-dashboard-tooltip" id="home-tip-width" role="tooltip" hidden>Match the chat input width.</span>
+  <span class="home-dashboard-tooltip" id="home-tip-edit-layout" role="tooltip" hidden>Move or resize dashboard cards.</span>
   <dialog id="home-dialog" class="assistant-dialog specialist-dialog text-sm ivy-modal px-4 py-5 sm:px-6 sm:py-6 2xl:px-12 2xl:py-12" aria-labelledby="home-dialog-title" aria-describedby="home-dialog-copy">
     <form method="dialog">
       <button type="submit" class="assistant-dialog-close" aria-label="Close dialog">
@@ -408,6 +448,49 @@
     <p id="home-dialog-copy"></p>
     <div class="home-dialog-details" data-home-dialog-details hidden></div>
     <a id="home-dialog-link" class="a-secondary home-dialog-link" target="_blank" rel="noopener" hidden></a>
+  </dialog>
+  <dialog id="home-view-manager" class="assistant-dialog home-view-manager specialist-dialog ivy-modal px-4 py-5 sm:px-6 sm:py-6" aria-labelledby="home-view-manager-heading" aria-describedby="home-view-manager-copy">
+    <form method="dialog">
+      <button type="submit" class="assistant-dialog-close" aria-label="Close view manager">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <header class="home-view-manager-heading">
+      <h2 id="home-view-manager-heading">Manage views</h2>
+      <div class="home-view-manager-actions">
+        <p id="home-view-manager-copy">Choose which views appear in the dashboard navigation.</p>
+        <button type="button" class="a-primary" data-new-view aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#home-plus"/></svg>Add View
+        </button>
+      </div>
+    </header>
+    <p class="sr-only" id="home-view-reorder-help">Use the up and down arrow keys to move this view.</p>
+    <p class="sr-only" role="status" data-view-order-status></p>
+    <ul class="home-view-list" data-view-list></ul>
+  </dialog>
+  <dialog id="home-view-drawer" class="assistant-dialog assistant-config-drawer specialist-dialog ivy-modal ivy-modal-drawer px-4 py-5 sm:px-6 sm:py-6" aria-labelledby="home-view-drawer-title">
+    <form class="home-view-form">
+      <header class="home-view-drawer-heading">
+        <h2 id="home-view-drawer-title">New view</h2>
+        <button type="button" class="assistant-dialog-close" data-close-view-drawer aria-label="Close view editor">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="home-view-fields">
+        <label for="home-view-name">View name</label>
+        <input id="home-view-name" name="view-name" type="text" maxlength="40" placeholder="e.g. Daily checks" required autofocus>
+        <h3>Cards</h3>
+        <p>Pick the cards you want to see in this view.</p>
+        <div data-view-card-options></div>
+      </div>
+      <div class="assistant-dialog-actions home-view-drawer-actions">
+        <span data-view-selection role="status">0 cards selected</span>
+        <div>
+          <button type="button" class="a-secondary" data-close-view-drawer>Cancel</button>
+          <button type="submit" class="a-primary" data-save-view disabled>Create view</button>
+        </div>
+      </div>
+    </form>
   </dialog>
 </body>
 </html>
