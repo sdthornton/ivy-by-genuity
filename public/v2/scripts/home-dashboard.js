@@ -4,30 +4,26 @@
   const collections = '../collections-index.html';
   const chat = '../collection-show-chat-version.html';
 
+  const criticalFinding = { title: 'Unexpected sign-in followed by an admin role grant', description: 'Entra ID flagged an unfamiliar sign-in.', issueStatus: 'Critical', reference: 'Identity & Access', meta: 'Assistant · Just now', summary: 'Entra ID recorded a privileged role assignment shortly after an unfamiliar sign-in.', icon: 'assistants', tone: 'critical', href: assistant + '?id=1', destination: 'Identity & Access' };
+  const recentFinding = { title: '9 inactive accounts retain application access', description: 'Updated during the latest identity check.', issueStatus: 'Recent finding', reference: 'Identity & Access', meta: 'Assistant · 15 minutes ago', summary: 'Nine enabled accounts still have application assignments. The latest Microsoft 365 evidence shows no recent activity for those accounts.', icon: 'assistants', tone: 'update', href: assistant + '?id=1', destination: 'Identity & Access' };
+  const registrationFinding = { title: 'MFA registration evidence is missing for two privileged accounts', description: 'Two admin accounts need review.', issueStatus: 'Open finding', reference: 'Identity & Access', meta: 'Assistant · Today', summary: 'Two privileged accounts are missing MFA registration evidence.', icon: 'assistants', tone: 'attention', href: assistant + '?id=1', destination: 'Identity & Access' };
+
   const fullCards = {
-    attention: { title: 'Needs Attention', icon: 'alert', items: [
-      { title: 'Unexpected sign-in followed by an admin role grant', meta: 'Critical · Identity & Access', summary: 'Entra ID recorded a privileged role assignment shortly after an unfamiliar sign-in.', icon: 'assistants', tone: 'critical', href: assistant + '?id=1', destination: 'Identity & Access' },
-      { title: 'Backup verification stopped early', meta: 'Blocked · Workflow', summary: 'The run could not verify the latest backup. Review the run before relying on its results.', icon: 'workflows', tone: 'attention', href: workflows, destination: 'Workflows' },
-      { title: 'Avanan sync needs attention', meta: 'Source · Email Security', summary: 'Mailbox data has not refreshed since the last successful sync.', icon: 'sources', tone: 'attention', href: '#your-sources', destination: 'Your Sources' }
+    attention: { title: 'Needs Attention', icon: 'warning', items: [
+      criticalFinding,
+      recentFinding,
+      { title: 'The weekly changes roundup is ready', description: '53 account, device, and sharing changes summarized.', issueStatus: 'Workflow result', reference: 'Summarize changes since last week', summary: 'The run gathered 18 account changes, 26 device changes, and 9 sharing changes for the weekly team update.', icon: 'workflows', tone: 'update', href: workflows, destination: 'Workflows' },
+      { title: 'Which devices should be in the next patch window?', description: 'Ivy asked a follow-up and is waiting for your reply.', issueStatus: 'Chat follow-up', reference: 'Patch readiness follow-up', summary: 'Ivy asked which devices to include in the next patch window. Your reply will help narrow the review.', icon: 'chat', tone: 'update', href: chat, destination: 'Chat preview' },
+      { title: 'Three backup jobs failed in the last 24 hours', description: 'Your daily failure threshold was reached.', issueStatus: 'Workflow alert', reference: 'Prepare a backup readiness summary', summary: 'Your workflow triggered the alert you set for three or more failed backup jobs in a day. Open Workflows to review the run.', icon: 'workflows', tone: 'attention', href: workflows, destination: 'Workflows' }
     ] },
     running: { title: 'Running Now', icon: 'clock', items: [
-      { title: 'Device health review', meta: '4 min elapsed', summary: 'The run connected to its endpoint sources and is collecting evidence before evaluating device health.', icon: 'workflows', favorite: true, runStep: { number: 2, total: 3, label: 'Collecting evidence' }, href: workflows, destination: 'Workflows' },
+      { title: 'Device health review', meta: '4 min elapsed', summary: 'The run connected to its endpoint sources and is collecting evidence before evaluating device health.', icon: 'workflows', runStep: { number: 2, total: 3, label: 'Collecting evidence' }, href: workflows, destination: 'Workflows' },
       { title: 'Network Health', meta: 'First check pending', summary: 'Connectivity and DNS checks will run when the first investigation starts.', icon: 'assistants', tone: 'pending', href: assistant + '?id=4', destination: 'Network Health' }
     ] },
-    changes: { title: 'Since Your Last Visit', icon: 'sparkles', items: [
-      { title: 'Finance sign-in failures worsened', meta: 'Today · Identity & Access', summary: 'Repeated sign-in failures now affect seven Finance users.', icon: 'assistants', href: assistant + '?id=1', destination: 'Identity & Access' },
-      { title: 'Microsoft 365 sync recovered', meta: 'Today · Sources', summary: 'The latest sync completed and mailbox data is current again.', icon: 'check', tone: 'success', href: '#your-sources', destination: 'Your Sources' }
-    ] },
     resume: { title: 'Resume Work', icon: 'chat', items: [
-      { title: "Greg can’t access Microsoft Teams", meta: 'Chat · Just now', summary: 'Conditional access looks like the likely cause. The next step is to review the policy and sign-in evidence.', icon: 'chat', href: chat, destination: 'Chat preview', priority: 'high' },
-      { title: 'Finance sign-in investigation', meta: 'Assistant · Yesterday', summary: 'Review what changed and which Finance users are affected.', icon: 'assistants', href: assistant + '?id=1', destination: 'Identity & Access' },
-      { title: 'Device inventory follow-up', meta: 'Workflow draft · Yesterday', summary: 'Continue setting up the device inventory review and its schedule.', icon: 'workflows', href: 'workflow-new.html', destination: 'Workflow builder' }
-    ] },
-    waiting: { title: 'Your Review Queue', icon: 'clock', items: [
-      { title: 'Review privileged account registrations', meta: 'Marked for later · Identity & Access', summary: 'Two privileged accounts are missing MFA registration evidence.', icon: 'assistants', href: assistant + '?id=1', destination: 'Identity & Access', daysAgo: 2 },
-      { title: 'Weekly endpoint review completed', meta: 'Ready to review · 35 min ago', summary: 'The latest Endpoint Health check finished with no open findings.', icon: 'assistants', tone: 'success', href: assistant + '?id=2', destination: 'Endpoint Health', daysAgo: 0 },
-      { title: 'Confirm the backup verification results', meta: 'Awaiting review · 3 days ago', summary: 'The verification run needs your sign-off on two backup checks before it can close.', icon: 'workflows', href: workflows, destination: 'Workflows', daysAgo: 3 },
-      { title: 'Review the help desk device checklist', meta: 'Awaiting review · 5 days ago', summary: 'Confirm the steps for identifying stale devices before the checklist is shared with the help desk.', icon: 'folder', href: collections, destination: 'Collections', daysAgo: 5 }
+      { id: 'teams-access-chat', title: 'Greg can’t access Microsoft Teams', meta: 'Chat · Just now', summary: 'Conditional access looks like the likely cause. The next step is to review the policy and sign-in evidence.', icon: 'chat', href: chat, destination: 'Chat preview', priority: 'high' },
+      { id: 'finance-sign-in', title: 'Finance sign-in investigation', meta: 'Assistant · Yesterday', summary: 'Review what changed and which Finance users are affected.', icon: 'assistants', href: assistant + '?id=1', destination: 'Identity & Access' },
+      { id: 'device-inventory-draft', title: 'Device inventory follow-up', meta: 'Workflow draft · Yesterday', summary: 'Continue setting up the device inventory review and its schedule.', icon: 'workflows', href: 'workflow-new.html', destination: 'Workflow builder' }
     ] },
     shared: { title: 'Shared With Me', icon: 'folder', items: [
       { title: 'Endpoint Operations Playbook', meta: 'Collection · Shared by Maya yesterday', summary: 'A collection of device health prompts and triage steps for recurring endpoint issues.', icon: 'folder', href: collections, destination: 'Collections', daysAgo: 1 },
@@ -38,20 +34,26 @@
       { title: 'Maya updated the endpoint playbook', meta: 'Today · Collection', summary: 'The playbook now includes instructions for checking stale device records.', avatar: 'M', href: collections, destination: 'Collections', daysAgo: 0 },
       { title: 'Alex published a device review workflow', meta: 'Yesterday · Workflow', summary: 'The team can now use the workflow for recurring endpoint coverage reviews.', avatar: 'A', href: workflows, destination: 'Workflows', daysAgo: 1 }
     ] },
-    outgoing: { title: 'Shared by You', icon: 'folder', items: [
-      { title: 'Teams access troubleshooting', meta: 'Chat · Shared with Jamie today', summary: 'You shared your troubleshooting chat with Jamie so they could review the sign-in evidence.', icon: 'chat', href: chat, destination: 'Chat preview', daysAgo: 0 },
-      { title: 'Device inventory checklist', meta: 'Collection · Shared with Alex 2 days ago', summary: 'You shared the collection of prompts and checks for reviewing device inventory.', icon: 'folder', href: collections, destination: 'Collections', daysAgo: 2 }
-    ] },
   };
 
   const devicePrompt = { title: 'Find unhealthy devices', meta: 'Prompt · 2 minutes ago', summary: 'Review devices with stale check-ins and repeated update failures.', icon: 'prompt', href: chat, destination: 'Chat preview' };
+  const weeklyDeviceReview = { title: 'Weekly device health review', meta: 'Workflow · Every Monday', summary: 'A recurring review of device health and management coverage.', icon: 'workflows', href: workflows, destination: 'Workflows' };
+  const recommendedPrompt = { title: 'Review changes to privileged accounts', summary: 'Compare role assignments and recent sign-in activity across privileged accounts.', icon: 'prompt', href: chat };
+  const completedEndpointReview = { title: 'Weekly endpoint review completed', meta: 'Ready to review · 35 min ago', reviewReady: true, summary: 'The latest Endpoint Health check finished with no open findings.', icon: 'assistants', tone: 'success', href: assistant + '?id=2', destination: 'Endpoint Health' };
   const fullActivity = {
     recent: [fullCards.resume.items[0], devicePrompt, fullCards.resume.items[1]],
-    favorites: [devicePrompt, fullCards.shared.items[0]],
-    completed: [fullCards.waiting.items[1], fullCards.shared.items[2]],
-    scheduled: [{ title: 'Weekly device health review', meta: 'Workflow · Every Monday', summary: 'A recurring review of device health and management coverage.', icon: 'workflows', href: workflows, destination: 'Workflows' }],
-    recommended: [{ title: 'Review changes to privileged accounts', meta: 'Suggested prompt · Identity', summary: 'Compare role assignments and recent sign-in activity across privileged accounts.', icon: 'prompt', href: chat, destination: 'Chat preview' }]
+    completed: [completedEndpointReview, fullCards.shared.items[2]],
+    scheduled: [weeklyDeviceReview],
+    findings: [criticalFinding, recentFinding, registrationFinding]
   };
+  const favoriteItems = [devicePrompt, weeklyDeviceReview].map(item => ({ ...item, favorite: true }));
+  const frequentItems = [
+    ...favoriteItems,
+    fullCards.shared.items[0],
+    { title: 'Identity & Access', icon: 'assistants', href: assistant + '?id=1' },
+    recommendedPrompt,
+    { title: 'Device inventory checklist', icon: 'folder', href: collections }
+  ];
 
   const fullTeamActivity = [
     { key: 'workflow-runs', label: 'Workflow runs', items: [
@@ -82,20 +84,20 @@
     date.setDate(date.getDate() - daysAgo);
     return { date, daysAgo };
   });
-  const fullCoverage = [
-    { name: 'Identity & Access', id: 1, passed: 3, findings: 2 },
-    { name: 'Endpoint Health', id: 2, passed: 5, findings: 0 }
+  const completedAssistantChecks = [
+    { title: 'Identity & Access', id: 1, passed: 3, findings: 2 },
+    { title: 'Endpoint Health', id: 2, passed: 5, findings: 0 }
   ];
-  const fullSharedAssistants = [
-    ...fullCoverage.map(({ id, name, passed, findings }) => ({
-      id, title: name, state: findings ? 'findings' : 'clear', meta: 'Enabled',
-      summary: findings
-        ? `${findings} of ${passed + findings} capabilities reported findings in the latest completed check.`
+  const fullCoverage = [
+    ...completedAssistantChecks.map(check => ({
+      ...check, state: check.findings ? 'findings' : 'clear', meta: 'Enabled',
+      summary: check.findings
+        ? `${check.findings} of ${check.passed + check.findings} capabilities reported findings in the latest completed check.`
         : 'No findings are waiting for review.'
     })),
-    { id: 4, title: fullCards.running.items[1].title, state: 'pending', meta: 'Enabled', summary: fullCards.running.items[1].summary },
-    { id: 3, title: 'Endpoint Security', state: 'off', summary: 'Previous findings and run history are still available.' },
-    { id: 5, title: 'Application & Licensing', state: 'off', summary: 'This assistant has yet to run its first check.' }
+    { id: 4, title: fullCards.running.items[1].title, state: 'pending', coverageLabel: 'First check pending', meta: 'Enabled', summary: fullCards.running.items[1].summary },
+    { id: 3, title: 'Endpoint Security', state: 'off', coverageLabel: 'Off', summary: 'Previous findings and run history are still available.' },
+    { id: 5, title: 'Application & Licensing', state: 'off', coverageLabel: 'Off · Never run', summary: 'This assistant has yet to run its first check.' }
   ];
   const assistantHealthStates = [
     { key: 'clear', label: 'No open findings', legend: 'Clear' },
@@ -105,30 +107,19 @@
   ];
 
   const partialItems = {
-    attention: [{ ...fullCards.waiting.items[0], title: 'MFA registration evidence is missing for two privileged accounts', meta: 'Open finding · Identity & Access' }],
+    attention: [registrationFinding],
     running: [],
-    changes: [{
-      title: 'Microsoft 365 connected',
-      meta: 'Today · Sources',
-      summary: 'The first sync completed and Microsoft 365 data is available to Ivy.',
-      icon: 'check', tone: 'success', href: 'home-dashboard.html?data=partial#your-sources', destination: 'Your Sources'
-    }],
     resume: [fullCards.resume.items[0]],
-    waiting: [fullCards.waiting.items[0]],
     shared: [fullCards.shared.items[1]],
-    team: [],
-    outgoing: []
+    team: []
   };
   const scheduledEmptyState = {
     icon: 'clock', title: 'No scheduled runs yet', description: 'Set up a recurring workflow to see its next run here.',
     action: 'Create a workflow', href: 'workflow-new.html'
   };
   const partialEmptyStates = {
-    favorites: { icon: 'folder', title: 'No favorites yet', description: 'Save a prompt or collection to keep it within reach.', action: 'Browse collections', href: collections },
     completed: { icon: 'check', title: 'No completed work yet', description: 'Finished workflow runs and reviewed findings will appear here.' },
     scheduled: scheduledEmptyState,
-    upcoming: scheduledEmptyState,
-    outgoing: { icon: 'folder', title: 'Nothing shared yet', description: 'Share a collection to keep teammates up to date.', action: 'Browse collections', href: collections },
     team: { icon: 'workflows', title: 'No team updates yet', description: 'Workflow and collection updates from your team will appear here.' },
     assistants: { icon: 'assistants', title: 'No shared assistants yet', description: 'Shared assistants will appear here with their latest status.' }
   };
@@ -138,19 +129,11 @@
     const activity = { ...fullActivity };
     if (partial) {
       for (const [key, items] of Object.entries(partialItems)) cards[key] = { ...cards[key], items };
-      Object.assign(activity, { recent: cards.resume.items, favorites: [], completed: [], scheduled: [] });
+      Object.assign(activity, { recent: cards.resume.items, completed: [], scheduled: [], findings: [registrationFinding] });
     }
-    cards.favorites = { title: 'Saved Work', icon: 'folder', items: activity.favorites };
-    cards.upcoming = { title: 'Coming Up', icon: 'clock', items: activity.scheduled };
+    cards.frequent = { title: 'Favorites & Frequently Used', icon: 'star', items: partial ? favoriteItems.slice(0, 1) : frequentItems };
     const runs = cards.running.items;
     activity.recent = [...runs, ...activity.recent];
-    activity.favorites = [...runs.filter(item => item.favorite), ...activity.favorites];
-    const queuedReviews = cards.waiting.items;
-    const reviewAgeGroups = [
-      { label: 'Today', items: queuedReviews.filter(item => item.daysAgo === 0) },
-      { label: '1–2 days', items: queuedReviews.filter(item => item.daysAgo >= 1 && item.daysAgo <= 2) },
-      { label: '3+ days', items: queuedReviews.filter(item => item.daysAgo >= 3), oldest: true }
-    ];
     const teamActivity = partial ? fullTeamActivity.map(lane => ({
       ...lane, items: lane.items.filter(item => item.partial)
     })) : fullTeamActivity;
@@ -158,24 +141,29 @@
       date,
       lanes: teamActivity.map(({ key, label, items }) => ({ key, label, items: items.filter(item => item.daysAgo === daysAgo) }))
     }));
-    const coverage = partial ? fullCoverage.slice(0, 1) : fullCoverage;
-    const sharedAssistants = partial ? [] : fullSharedAssistants;
+    const coverage = partial
+      ? fullCoverage.map(entry => entry.id === 2 ? { ...entry, state: 'no-data', coverageLabel: 'No check data' } : entry)
+      : fullCoverage;
+    const sharedAssistants = partial ? [] : fullCoverage;
     const assistantHealth = assistantHealthStates.map(group => ({
       ...group, entries: sharedAssistants.filter(item => item.state === group.key)
     }));
-    return { partial, cards, activity, queuedReviews, reviewAgeGroups, teamActivity, teamDays, coverage, sharedAssistants, assistantHealth };
+    return { partial, cards, activity, teamActivity, teamDays, coverage, sharedAssistants, assistantHealth };
   }
 
-  let dashboardData = getDashboardData(new URLSearchParams(location.search).get('data') === 'partial');
+  const dashboardParams = new URLSearchParams(location.search);
+  let dashboardData = getDashboardData(dashboardParams.get('data') === 'partial');
   const question = document.querySelector('#home-question');
   const prompts = document.querySelector('#home-prompts');
   const web = document.querySelector('#home-web');
+  const quickActions = document.querySelectorAll('.home-shortcuts details[name="home-quick-actions"]');
   const dialog = document.querySelector('#home-dialog');
   const dialogLink = document.querySelector('#home-dialog-link');
   const dialogDetails = dialog.querySelector('[data-home-dialog-details]');
 
   function icon(name) {
-    return `<svg${name === 'assistants' ? ' class="home-assistant-icon"' : ''} aria-hidden="true"><use href="#home-${name}"/></svg>`;
+    const iconClass = name === 'assistants' ? 'home-assistant-icon' : name.startsWith('tab-') ? 'home-tab-icon' : '';
+    return `<svg${iconClass ? ` class="${iconClass}"` : ''} aria-hidden="true"><use href="#home-${name}"/></svg>`;
   }
 
   function renderEmptyState({ icon: iconName, title, description, action, href }) {
@@ -196,7 +184,7 @@
     </div>`;
   }
 
-  const assistantHealthPreview = `<div class="home-assistant-health-bar home-health-preview">
+  const assistantHealthPreview = `<div class="home-assistant-health-bar home-health-preview flex gap-1">
     ${[3, 2, 1, 2].map(weight => `<span class="home-assistant-health-segment" style="--assistant-count: ${weight}"></span>`).join('')}
   </div>`;
 
@@ -295,34 +283,97 @@
     editLayout.hidden = !board;
     resetLayout.hidden = !board || !editing;
     layoutHelp.hidden = !board || !editing;
+    if (startRow) startRow.hidden = view?.dataset.homeView === 'team';
+    renderHeadsUp();
     if (board) applyBoardSizes(board);
   }
 
-  function renderRows(items, key, showLeadSummary = false, indexes = items.keys()) {
-    const titleOnly = key === 'attention';
-    return `<ul class="home-board-list">${Array.from(indexes, index => {
+  function renderActivityMeta(item) {
+    const bullet = '<span aria-hidden="true">·</span>';
+    if (item.runStep) {
+      const { number, total, label } = item.runStep;
+      return `
+        <span class="home-run-progress my-1" aria-hidden="true">
+          <span class="home-run-fill" style="--run-step: ${number}; --run-step-total: ${total}"></span>
+        </span>
+        <span class="home-board-meta home-activity-meta flex flex-wrap items-center gap-x-2">
+          <span class="home-run-state">In-progress</span>
+          ${bullet}
+          <span>Step ${number} of ${total}: ${label}…</span>
+          <span class="home-run-elapsed ml-auto whitespace-nowrap">${item.meta}</span>
+        </span>`;
+    }
+    const [label, time] = item.meta.split(' · ');
+    const kind = item.reviewReady || item.tone === 'pending' ? 'Assistant' : label;
+    const when = item.tone === 'pending' ? label : time;
+    return `<span class="home-board-meta home-activity-meta flex flex-wrap items-center gap-x-2">
+      ${when ? `<span>${when}</span>${bullet}` : ''}
+      <span data-home-meta>${kind}</span>
+    </span>`;
+  }
+
+  function renderShortcut(title, kind, href, favorite = false) {
+    const label = document.createElement('span');
+    label.className = 'home-board-shortcut-title truncate';
+    label.textContent = title;
+    label.title = title;
+    return `<a class="home-board-shortcut flex items-center gap-2 min-w-0 p-1 rounded-lg font-medium" href="${href}" target="_blank" rel="noopener">
+      <span class="home-tile" data-kind="${kind}">${icon(kind)}</span>
+      ${favorite ? `<span class="home-shortcut-favorite">${icon('star')}<span class="sr-only">Favorite</span></span>` : ''}
+      ${label.outerHTML}
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>`;
+  }
+
+  function renderFrequentLinks(items) {
+    return `<ul class="home-board-list grid gap-2 mt-4 p-0 list-none">${items.map(({ title, icon: kind, href, favorite }) =>
+      `<li>${renderShortcut(title, kind, href, favorite)}</li>`
+    ).join('')}</ul>`;
+  }
+
+  function renderAttention(card) {
+    const { items } = dashboardData.cards.attention;
+    const filter = card.querySelector('[data-attention-filter]').value;
+    const content = card.querySelector('[data-home-items]');
+    const indexes = Array.from(items.keys()).filter(index => filter === 'all' || items[index].icon === filter);
+    if (!indexes.length) {
+      const message = filter === 'all' ? 'No items need attention.' : 'No items match this filter.';
+      content.innerHTML = `<p class="home-empty" role="status">${message}</p>`;
+      return;
+    }
+    content.innerHTML = `
+      <ul class="home-board-list home-issue-list grid gap-2 mt-4 p-0 list-none">${indexes.map(index => {
+        const item = items[index];
+        return `
+        <li class="home-issue-row" data-tone="${item.tone}">
+          <span class="home-issue-status">${item.issueStatus}</span>
+          <button class="home-issue-copy" type="button" data-summary="attention" data-index="${index}" title="${item.title}">
+            <strong class="home-issue-title font-medium">${item.title}</strong>
+            <span class="home-issue-description">${item.description}</span>
+          </button>
+          <div class="home-issue-reference">${renderShortcut(item.reference, item.icon, item.href)}</div>
+        </li>`;
+      }).join('')}</ul>`;
+  }
+
+  function renderRows(items, key, { indexes = items.keys(), activity = false } = {}) {
+    return `<ul class="home-board-list grid gap-2 mt-4 p-0 list-none">${Array.from(indexes, index => {
       const item = items[index];
       return `
-        <li class="home-board-row"${item.tone ? ` data-tone="${item.tone}"` : ''}${item.runStep ? ' data-running' : ''}>
-          <button class="home-board-item" type="button" data-summary="${key}" data-index="${index}">
+        <li class="home-board-row flex items-start gap-2 min-w-0 py-3 px-2 border rounded-lg"${item.tone ? ` data-tone="${item.tone}"` : ''}${item.runStep ? ' data-running' : ''}>
+          <button class="home-board-item flex flex-1 items-start gap-2 min-w-0 text-left" type="button" data-summary="${key}" data-index="${index}">
             ${item.avatar
               ? `<span class="home-avatar home-team-avatar" aria-hidden="true">${item.avatar}</span>`
               : `<span class="home-tile" data-kind="${item.icon}">${icon(item.icon)}</span>`}
-            <span class="home-board-copy">
+            <span class="home-board-copy grid gap-1 min-w-0">
               <strong>${item.title}</strong>
-              ${titleOnly ? `<span class="sr-only">${item.meta}</span>` : item.runStep ? `
-                <span class="home-run-progress my-1" aria-hidden="true">
-                  <span class="home-run-fill" style="--run-step: ${item.runStep.number}; --run-step-total: ${item.runStep.total}"></span>
-                </span>
-                <span class="home-board-meta home-run-meta">
-                  <span>Step ${item.runStep.number} of ${item.runStep.total}: ${item.runStep.label}…</span>
-                  <span class="home-run-elapsed">${item.meta}</span>
-                </span>
-              ` : `<span class="home-board-meta">${item.tone === 'pending' ? icon('clock') : ''}<span data-home-meta>${item.meta}</span></span>`}
-              ${!titleOnly && index === 0 && showLeadSummary ? `<span class="home-board-summary">${item.summary}</span>` : ''}
+              ${activity ? renderActivityMeta(item) : `
+                <span class="home-board-meta">${item.tone === 'pending' ? icon('clock') : ''}<span data-home-meta>${item.meta}</span></span>
+              `}
             </span>
           </button>
-          <a class="home-board-open" href="${item.href}" target="_blank" rel="noopener" aria-label="Open ${item.destination} in new tab" title="Open ${item.destination} in new tab">${icon('external')}</a>
+          ${activity && item.reviewReady ? '<span class="home-activity-review">Ready to review</span>' : ''}
+          <a class="home-board-open" href="${item.href}" target="_blank" rel="noopener" aria-label="Open ${item.destination} in new tab" title="Open ${item.destination} in new tab">${icon(activity ? 'arrow' : 'external')}</a>
         </li>`;
     }).join('')}</ul>`;
   }
@@ -350,7 +401,7 @@
       if (sort === 'oldest') indexes.reverse();
       if (sort === 'title') indexes.sort((a, b) => items[a].title.localeCompare(items[b].title));
       panel.innerHTML = indexes.length
-        ? renderRows(items, key, false, indexes)
+        ? renderRows(items, key, { indexes, activity: true })
         : items.length
           ? '<p class="home-empty" role="status">No activity matches this filter.</p>'
           : renderEmptyState(partialEmptyStates[key]);
@@ -359,23 +410,77 @@
   }
 
   const dashboardBody = document.querySelector('.home-dashboard-body');
-  const continueCard = document.querySelector('.home-continue');
-  const continueContent = continueCard.querySelector('.home-continue-item');
+  const startRow = dashboardBody.querySelector('.home-start-row');
+  const headsUp = document.querySelector('.home-heads-up');
+  const headsUpCard = headsUp.querySelector('.home-heads-up-card');
+  const headsUpHeading = headsUp.querySelector('[data-heads-up-heading]');
+  const headsUpContent = headsUp.querySelector('.home-heads-up-item');
+  const headsUpDismiss = headsUp.querySelector('.home-heads-up-dismiss');
+  const headsUpStatus = document.querySelector('[data-heads-up-status]');
+  const dismissedHeadsUp = new Set();
+  let currentHeadsUp;
 
-  function renderContinueCard(items) {
-    const item = items.find(item => item.priority === 'high') ?? items[0];
-    continueCard.hidden = !item;
-    continueContent.innerHTML = item ? `
+  function renderHeadsUp() {
+    const { resume, shared } = dashboardData.cards;
+    const activeView = dashboardViews.querySelector('[aria-selected="true"]');
+    const showContinue = activeView?.dataset.homeView !== 'team' || dashboardPage.dataset.dashboardPosition === 'switcher';
+    const entries = [];
+    if (showContinue) {
+      const resumeItems = [...resume.items].sort((a, b) => Number(b.priority === 'high') - Number(a.priority === 'high'));
+      entries.push(...resumeItems.map(item => ({
+        item, key: item.id, type: 'continue', heading: 'Continue where you left off', icon: 'clock',
+        action: item.icon === 'chat' ? 'Resume chat' : 'Resume work'
+      })));
+    }
+    const sharedItem = shared.items[0];
+    if (sharedItem) entries.push({
+      item: sharedItem, key: `shared-${sharedItem.title}`, type: 'shared', heading: 'Shared with You',
+      icon: 'tab-team-activity', action: 'Open shared item', description: sharedItem.meta
+    });
+    entries.push({
+      item: recommendedPrompt, key: 'ivy-recommendation', type: 'recommendation',
+      heading: 'Ivy Recommendations', icon: 'sparkles', action: 'Open prompt'
+    });
+
+    const remaining = entries.filter(entry => !dismissedHeadsUp.has(entry.key));
+    currentHeadsUp = remaining[0];
+    headsUp.hidden = !currentHeadsUp;
+    headsUp.dataset.stackSize = Math.min(remaining.length, 3);
+    if (!currentHeadsUp) return;
+
+    const { item, type, heading, icon: headingIcon, action, description = item.summary } = currentHeadsUp;
+    headsUpCard.dataset.headsUpType = type;
+    headsUpHeading.innerHTML = `${icon(headingIcon)}${heading}`;
+    headsUpDismiss.setAttribute('aria-label', `Dismiss ${item.title}`);
+    headsUpContent.innerHTML = `
       <span class="home-tile" data-kind="${item.icon}">${icon(item.icon)}</span>
-      <div class="home-continue-copy">
-        <h3 id="home-continue-title">${item.title}</h3>
-        <p>${item.summary}</p>
+      <div class="home-heads-up-copy">
+        <h3 id="home-heads-up-title">${item.title}</h3>
+        <p>${description}</p>
       </div>
-      <a class="home-continue-action" href="${item.href}" target="_blank" rel="noopener" aria-describedby="home-continue-title">
-        ${item.icon === 'chat' ? 'Resume chat' : 'Resume work'}${icon('arrow')}
+      <a class="home-heads-up-action inline-flex items-center self-end gap-2 py-2 px-3 border rounded-lg text-[13px] font-medium whitespace-nowrap" href="${item.href}" target="_blank" rel="noopener" aria-describedby="home-heads-up-title">
+        ${action}${icon('arrow')}
         <span class="sr-only">(opens in a new tab)</span>
-      </a>` : '';
+      </a>`;
   }
+
+  headsUpDismiss.addEventListener('click', () => {
+    const dismissed = currentHeadsUp;
+    if (!dismissed) return;
+    dismissedHeadsUp.add(dismissed.key);
+    renderHeadsUp();
+    headsUpStatus.textContent = currentHeadsUp
+      ? `Dismissed ${dismissed.item.title}. ${currentHeadsUp.item.title} is next.`
+      : `Dismissed ${dismissed.item.title}. No more heads-up items.`;
+    if (!currentHeadsUp) {
+      if (dashboardBody.contains(headsUp)) {
+        const activeView = dashboardViews.querySelector('[aria-selected="true"]');
+        focusDashboardView(activeView ?? manageViews);
+      } else {
+        question.focus({ preventScroll: true });
+      }
+    }
+  });
 
   let activeDashboardTooltip;
 
@@ -385,7 +490,7 @@
     activeDashboardTooltip = null;
   }
 
-  for (const trigger of document.querySelectorAll('[data-home-view], .home-manage-views, [data-dashboard-width], [data-edit-layout]')) {
+  for (const trigger of document.querySelectorAll('[data-dashboard-width], [data-edit-layout]')) {
     const tooltip = document.getElementById(trigger.getAttribute('aria-describedby'));
     const show = () => {
       hideDashboardTooltip();
@@ -422,18 +527,13 @@
   window.addEventListener('resize', hideDashboardTooltip);
 
   const dashboardWidthButton = document.querySelector('[data-dashboard-width]');
-  const dashboardWidthTooltip = document.getElementById('home-tip-width');
   const dashboardPage = document.documentElement;
   const dashboardToolbar = document.getElementById('home-dashboard-views');
   const dashboardToolbarShell = dashboardToolbar.closest('.home-board-toolbar-shell');
   const homeSurface = dashboardToolbar.closest('.home-surface');
-  const homeIntro = document.getElementById('home-intro');
-  const homeIntroContent = homeIntro.querySelector('.home-intro-content');
+  const homeIntroContent = document.querySelector('.home-intro-content');
   const homeModeBar = document.querySelector('.home-mode-bar');
-  const homeModeButtons = homeModeBar.querySelectorAll('[data-home-mode-option]');
-  const dashboardScroll = dashboardToolbar.querySelector('.home-preview-scroll');
-  const previewUp = dashboardToolbar.querySelector('.home-preview-up');
-
+  const homeModeButtons = homeModeBar?.querySelectorAll('[data-home-mode-option]') ?? [];
   function setHomeMode(mode) {
     if (dashboardPage.dataset.dashboardPosition !== 'switcher' || dashboardPage.dataset.homeMode === mode) return;
     dashboardPage.dataset.homeMode = mode;
@@ -449,81 +549,60 @@
   }
   if (dashboardBody.contains(document.getElementById(location.hash.slice(1)))) setHomeMode('overview');
 
-  function dashboardScrollTop() {
-    const top = homeSurface.scrollTop + dashboardBody.getBoundingClientRect().top
-      + dashboardBody.clientTop - homeSurface.getBoundingClientRect().top;
-    return Math.ceil(top);
-  }
-
-  function updateScrollControl() {
-    if (dashboardPage.dataset.dashboardPosition !== 'below') return;
-    const sticky = dashboardToolbarShell.getBoundingClientRect().top <= homeSurface.getBoundingClientRect().top + .5;
-    const state = homeSurface.scrollTop <= 0 ? 'start' : sticky ? 'sticky' : 'between';
-    if (dashboardToolbar.dataset.scrollState === state) return;
-    dashboardToolbar.dataset.scrollState = state;
-    dashboardScroll.setAttribute('aria-label', state === 'sticky' ? 'Back to chat' : 'Scroll to dashboard');
-  }
-
   function updateDashboardInsets() {
-    if (dashboardPage.dataset.dashboardPosition === 'above') {
-      homeIntro.style.setProperty('--home-intro-content-height', `${homeIntroContent.getBoundingClientRect().height}px`);
-      return;
-    }
     if (dashboardPage.dataset.dashboardPosition === 'switcher') {
       homeSurface.style.setProperty('--home-mode-bar-height', `${homeModeBar.offsetHeight}px`);
       return;
     }
-    if (!usesDashboardDropdown()) return;
+    if (!dashboardToolbarShell || !usesDashboardDropdown()) return;
     const border = parseFloat(getComputedStyle(dashboardBody).borderTopWidth);
     const height = dashboardToolbarShell.getBoundingClientRect().height + border;
-    homeSurface.style.setProperty('--home-dashboard-preview-height', `${height}px`);
-    updateScrollControl();
+    homeSurface.style.setProperty('--home-dashboard-toolbar-height', `${height}px`);
   }
 
-  homeSurface.addEventListener('scroll', updateScrollControl, { passive: true });
-  for (const button of [dashboardScroll, previewUp]) {
-    button.addEventListener('click', () => {
-      closeDashboardViewMenu();
-      const returnToChat = button === previewUp || dashboardToolbar.dataset.scrollState === 'sticky';
-      homeSurface.scrollTo({ top: returnToChat ? 0 : dashboardScrollTop() });
+  if (dashboardToolbarShell) {
+    const toolbarObserver = new ResizeObserver(updateDashboardInsets);
+    toolbarObserver.observe(dashboardToolbarShell, { box: 'border-box' });
+    toolbarObserver.observe(dashboardBody, { box: 'border-box' });
+    if (homeModeBar) toolbarObserver.observe(homeModeBar, { box: 'border-box' });
+  }
+
+  if (dashboardWidthButton) {
+    const widthTooltip = document.getElementById(dashboardWidthButton.getAttribute('aria-describedby'));
+    const setDashboardWidth = layout => {
+      const fullWidth = layout === 'standard-wide';
+      dashboardPage.dataset.dashboardLayout = layout;
+      dashboardWidthButton.querySelector('use').setAttribute('href', fullWidth ? '#home-collapse' : '#home-expand');
+      dashboardWidthButton.setAttribute('aria-label', fullWidth ? 'Collapse dashboard' : 'Expand dashboard');
+      widthTooltip.textContent = fullWidth ? 'Match the chat input width.' : 'Use the full available width.';
+    };
+
+    setDashboardWidth(dashboardPage.dataset.dashboardLayout);
+    dashboardWidthButton.addEventListener('click', () => {
+      const layout = dashboardPage.dataset.dashboardLayout === 'standard-wide' ? 'standard-chat' : 'standard-wide';
+      setDashboardWidth(layout);
+      if (window !== window.top) {
+        window.parent.postMessage({ dashboardLayout: layout }, location.origin === 'null' ? '*' : location.origin);
+      }
     });
   }
-  const previewObserver = new ResizeObserver(updateDashboardInsets);
-  for (const element of [homeIntroContent, dashboardToolbarShell, dashboardBody, homeModeBar]) {
-    previewObserver.observe(element, { box: 'border-box' });
-  }
-
-  function setDashboardWidth(layout) {
-    const fullWidth = layout === 'standard-wide';
-    dashboardPage.dataset.dashboardLayout = layout;
-    dashboardWidthButton.querySelector('use').setAttribute('href', fullWidth ? '#home-collapse' : '#home-expand');
-    dashboardWidthButton.setAttribute('aria-label', fullWidth ? 'Collapse dashboard' : 'Expand dashboard');
-    dashboardWidthTooltip.textContent = fullWidth ? 'Match the chat input width.' : 'Use the full available width.';
-  }
-
-  setDashboardWidth(dashboardPage.dataset.dashboardLayout);
-  dashboardWidthButton.addEventListener('click', () => {
-    const layout = dashboardPage.dataset.dashboardLayout === 'standard-wide' ? 'standard-chat' : 'standard-wide';
-    setDashboardWidth(layout);
-    if (window !== window.top) {
-      window.parent.postMessage({ dashboardLayout: layout }, location.origin === 'null' ? '*' : location.origin);
-    }
-  });
 
   if (window === window.top) {
-    const switcher = document.querySelector('.home-review-switcher');
+    const switcher = document.querySelector('.home-review-switcher, .home-data-switcher');
     const positionPicker = switcher.querySelector('[data-review-position]');
     const dataPicker = switcher.querySelector('[data-review-data]');
-    positionPicker.value = dashboardPage.dataset.dashboardPosition;
     dataPicker.value = dashboardData.partial ? 'partial' : 'full';
     switcher.hidden = false;
-    positionPicker.addEventListener('change', () => {
-      dashboardPage.dataset.dashboardPosition = positionPicker.value;
-      closeDashboardViewMenu();
-      updateDashboardNavigation();
-      homeSurface.scrollTo({ top: 0, behavior: 'instant' });
-      updateDashboardInsets();
-    });
+    if (positionPicker) {
+      positionPicker.value = dashboardPage.dataset.dashboardPosition;
+      positionPicker.addEventListener('change', () => {
+        dashboardPage.dataset.dashboardPosition = positionPicker.value;
+        closeDashboardViewMenu();
+        updateDashboardNavigation();
+        homeSurface.scrollTo({ top: 0, behavior: 'instant' });
+        updateDashboardInsets();
+      });
+    }
     dataPicker.addEventListener('change', () => {
       dashboardData = getDashboardData(dataPicker.value === 'partial');
       renderDashboard();
@@ -562,12 +641,12 @@
   let drag;
   let resize;
 
-  for (const card of document.querySelectorAll('[data-home-card]')) {
+  for (const card of document.querySelectorAll('[data-home-card]:empty')) {
     const key = card.dataset.homeCard;
     const { title, icon: cardIcon } = dashboardData.cards[key];
     const headingId = `home-card-${key}`;
     card.setAttribute('aria-labelledby', headingId);
-    card.innerHTML = `<h2 class="home-card-heading flex items-center font-medium" id="${headingId}">${icon(cardIcon)}${title}</h2><div data-home-items></div>`;
+    card.innerHTML = `<h2 class="home-card-heading flex items-center font-medium -mt-1 mb-4 gap-2 text-xs leading-5" id="${headingId}">${icon(cardIcon)}${title}</h2><div data-home-items></div>`;
   }
 
 
@@ -607,52 +686,55 @@
   }
 
   function renderDashboard() {
-    const { partial, cards, coverage, queuedReviews,
-      reviewAgeGroups, teamActivity, teamDays, assistantHealth, sharedAssistants } = dashboardData;
-    renderContinueCard(cards.resume.items);
+    const { partial, cards, coverage, teamActivity, teamDays, assistantHealth, sharedAssistants } = dashboardData;
+    renderHeadsUp();
     renderTeamMetrics(teamActivity, teamDays);
     const sourceTiles = availableSources(allSourceTiles);
     for (const source of allSourceTiles) source.parentElement.hidden = !sourceTiles.includes(source);
     const syncedSources = sourceTiles.filter(source => source.dataset.status === 'Synced').length;
-    const sourcesNeedingAttention = sourceTiles.length - syncedSources;
+    const unsyncedSources = sourceTiles.filter(source => source.dataset.status !== 'Synced');
+    const sourcesNeedingAttention = unsyncedSources.length;
     const sourceSummary = [`${syncedSources} synced`];
     if (sourcesNeedingAttention) sourceSummary.push(`${sourcesNeedingAttention} ${sourcesNeedingAttention === 1 ? 'needs' : 'need'} attention`);
     sourcesCard.querySelector('[data-source-summary]').replaceChildren(...spacedMetadata(sourceSummary.join(' · ')));
     sourcesCard.querySelector('[data-source-guidance]').hidden = !partial;
     sourceList.querySelector('[data-add-source]').parentElement.hidden = partial;
+    const issues = partial ? partialItems.attention : fullCards.attention.items;
+    const attentionItems = [
+      ...issues.filter(item => item.tone === 'critical'),
+      ...unsyncedSources.map(source => ({
+        title: 'Source is not synced', description: 'Ivy can’t refresh this source’s data.', issueStatus: 'Sync issue', reference: source.dataset.source,
+        summary: `Ivy can’t refresh data from ${source.dataset.source} until the sync issue is resolved.`,
+        icon: 'sources', tone: 'attention', href: '#your-sources', destination: 'Your Sources'
+      })),
+      ...issues.filter(item => item.tone !== 'critical')
+    ];
+    cards.attention = { ...cards.attention, items: attentionItems };
     for (const card of cardLibrary.values()) {
       const key = card.dataset.homeCard;
       if (!key) continue;
       const { items } = cards[key];
-      card.querySelector('[data-home-items]').innerHTML = items.length
-        ? renderRows(items, key, card.classList.contains('home-board-primary'))
+      const content = card.querySelector('[data-home-items]');
+      if (key === 'attention') renderAttention(card);
+      else if (key === 'frequent') content.innerHTML = renderFrequentLinks(items);
+      else content.innerHTML = items.length
+        ? renderRows(items, key)
         : renderEmptyState(partialEmptyStates[key]);
       formatBoardMetadata(card);
     }
     renderActivity(cardLibrary.get('activity'));
-    document.querySelector('[data-coverage]').innerHTML = coverage.map(({ name, id, passed, findings }) => `
-      <a class="home-coverage-row" href="${assistant}?id=${id}" target="_blank" rel="noopener"
-         aria-label="${name}: ${passed} passed, ${findings} with findings. Open in new tab">
-        <strong>${name}</strong>
-        <span class="home-coverage-result" data-result="${findings ? 'findings' : 'passed'}">${passed}/${passed + findings} passed</span>
-      </a>`).join('');
-
-    document.querySelector('[data-review-total]').textContent = queuedReviews.length;
-    const reviewPeak = Math.max(1, ...reviewAgeGroups.map(({ items }) => items.length));
-    const reviewAges = document.querySelector('[data-review-ages]');
-    reviewAges.toggleAttribute('data-sparse', partial);
-    reviewAges.innerHTML = reviewAgeGroups.map(({ label, items, oldest }, index) => {
-      const count = items.length;
-      return `<button type="button" class="home-review-age" data-review-age="${index}"${oldest ? ' data-oldest' : ''}
-        aria-label="${label}: ${count} ${count === 1 ? 'item' : 'items'} waiting for review">
-        <span>${label}</span>
-        <span class="home-review-track" aria-hidden="true"><span style="width: ${count / reviewPeak * 100}%"></span></span>
-        <strong>${count}</strong>
-      </button>`;
+    document.querySelector('[data-coverage]').innerHTML = coverage.map(({ title, id, passed, findings, state, coverageLabel }) => {
+      const result = coverageLabel ?? `${passed}/${passed + findings} passed`;
+      const detail = coverageLabel ?? `${passed} passed, ${findings} with findings`;
+      return `<a class="home-coverage-row" href="${assistant}?id=${id}" target="_blank" rel="noopener"
+         aria-label="${title}: ${detail}. Opens in a new tab">
+        <strong>${title}</strong>
+        <span class="home-coverage-result" data-result="${state}">${result}</span>
+      </a>`;
     }).join('');
 
     document.querySelector('[data-team-lanes]').innerHTML = `<span></span>${teamActivity.map(({ key, label, items }) =>
-      `<span class="home-team-lane" data-team-kind="${key}"${!items.length ? ' data-sparse' : ''}>${label}</span>`).join('')}`;
+      `<span class="home-team-lane flex items-center gap-1" data-team-kind="${key}"${!items.length ? ' data-sparse' : ''}>${label}</span>`).join('')}`;
     document.querySelector('[data-team-days]').innerHTML = teamDays.map(({ date, lanes }, index) => {
       const totals = lanes.map(({ label, items }) => `${label}: ${items.length}`).join(', ');
       const label = `${dashboardDateFormat.format(date)}. ${totals}`;
@@ -802,23 +884,29 @@
       const compactHeight = preferredHeight !== undefined && preferredHeight <= 192;
       widget.toggleAttribute('data-compact-height', compactHeight);
       if (widget.dataset.widget === 'sources') fitSources(widget, preferredHeight);
-      const frame = getComputedStyle(widget);
-      const bottomInset = parseFloat(frame.paddingBottom) + parseFloat(frame.borderBottomWidth);
-      const insets = parseFloat(frame.paddingTop) + parseFloat(frame.borderTopWidth) + bottomInset;
-      const list = preferredHeight && content.querySelector('[data-home-items] .home-board-list, [data-home-activity]:not([hidden]) .home-board-list');
+      const defaultHeight = useReferenceHeights && widgetSpan(widget, grid) === Number(widget.dataset.boardWidth)
+        ? Number(widget.dataset.boardHeight) || 0 : 0;
+      const attentionHeight = grid.packed && widget.id === 'home-attention' && !dashboardData.partial
+        ? Number(widget.dataset.boardHeight) : 0;
+      const targetHeight = preferredHeight ?? Math.max(defaultHeight, attentionHeight);
+      const list = (preferredHeight || attentionHeight) &&
+        content.querySelector('[data-home-items] .home-board-list, [data-home-activity]:not([hidden]) .home-board-list');
       widget.toggleAttribute('data-limited-list', Boolean(list));
+      const frame = getComputedStyle(widget);
+      const bottomBorder = parseFloat(frame.borderBottomWidth);
+      const insets = parseFloat(frame.paddingTop) + parseFloat(frame.borderTopWidth) + parseFloat(frame.paddingBottom) + bottomBorder;
+      let listInset = null;
       if (list) {
         const listTop = list.getBoundingClientRect().top - widget.getBoundingClientRect().top;
-        widget.style.setProperty('--widget-list-limit', `${Math.max(80, preferredHeight - listTop - bottomInset)}px`);
+        listInset = listTop + bottomBorder;
+        widget.style.setProperty('--widget-list-limit', `${Math.max(80, targetHeight - listInset)}px`);
       } else {
         widget.style.removeProperty('--widget-list-limit');
       }
-      const defaultHeight = useReferenceHeights && widgetSpan(widget, grid) === Number(widget.dataset.boardWidth)
-        ? Number(widget.dataset.boardHeight) || 0 : 0;
-      const minimumHeight = Math.max(content.getBoundingClientRect().height + insets, preferredHeight ?? defaultHeight);
+      const minimumHeight = Math.max(content.getBoundingClientRect().height + insets, targetHeight);
       const snappedHeight = Math.ceil(minimumHeight / heightStep) * heightStep;
       const naturalSummary = widget === teamSummary && !editing && preferredHeight === undefined;
-      return { widget, height: snappedHeight / rowHeight, minHeight: naturalSummary ? minimumHeight : snappedHeight };
+      return { widget, height: snappedHeight / rowHeight, minHeight: naturalSummary ? minimumHeight : snappedHeight, listInset };
     });
     for (const { widget, minHeight } of widgets) {
       widget.style.setProperty('--widget-min-height', `${minHeight}px`);
@@ -828,6 +916,7 @@
       const rows = order.map(widget => widget.offsetTop);
       const lastRow = Math.max(...rows);
       order.forEach((widget, index) => widget.toggleAttribute('data-fill-board-row', rows[index] < lastRow));
+      fitBoardLists(widgets);
       return;
     }
 
@@ -872,6 +961,16 @@
       widget.style.setProperty('--widget-column', start + 1);
       widget.style.setProperty('--widget-row', row + 1);
       widget.style.setProperty('--widget-height', end - row);
+    }
+    fitBoardLists(widgets);
+  }
+
+  function fitBoardLists(widgets) {
+    // A card can stretch after packing. Let its list reach the final bottom edge.
+    const limits = widgets.filter(({ listInset }) => listInset !== null)
+      .map(({ widget, listInset }) => ({ widget, height: widget.getBoundingClientRect().height - listInset }));
+    for (const { widget, height } of limits) {
+      widget.style.setProperty('--widget-list-limit', `${height}px`);
     }
   }
 
@@ -918,11 +1017,12 @@
     viewList.replaceChildren(...buttons.map(button => {
       const name = button.querySelector('span').textContent;
       const row = document.createElement('li');
+      row.className = 'flex items-center justify-between gap-x-3 gap-y-2 min-h-12 py-2';
       row.dataset.viewButton = button.id;
-      row.innerHTML = '<span></span><div class="home-view-controls"><label><input type="checkbox">Show</label></div>';
+      row.innerHTML = '<span class="flex items-center gap-2 font-medium"></span><div class="home-view-controls flex items-center gap-x-4 gap-y-2"><label class="items-center cursor-pointer"><input type="checkbox">Show</label></div>';
       const grip = document.createElement('button');
       grip.type = 'button';
-      grip.className = 'home-view-grip';
+      grip.className = 'home-view-grip grid flex-none place-items-center size-8 rounded-lg cursor-grab select-none';
       grip.setAttribute('aria-label', `Move ${name}`);
       grip.setAttribute('aria-describedby', 'home-view-reorder-help');
       grip.innerHTML = icon('grip');
@@ -947,17 +1047,18 @@
 
   for (const [index, board] of builtInBoards.entries()) {
     const group = document.createElement('fieldset');
-    group.className = 'home-view-card-group';
+    group.className = 'home-view-card-group grid gap-1 min-w-0 mt-3 p-0 border-0';
     const legend = document.createElement('legend');
     legend.textContent = builtInViews[index].querySelector('span').textContent;
     group.append(legend);
     for (const widget of defaultLayouts.get(board)) {
       if (!cardLibrary.has(widget.dataset.widget)) continue;
       const option = document.createElement('label');
-      option.className = 'home-view-option';
+      option.className = 'home-view-option items-center px-3 py-2 border rounded-lg cursor-pointer';
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
       checkbox.name = 'card';
+      checkbox.className = 'ml-auto';
       checkbox.value = widget.dataset.widget;
       const title = widget.querySelector('h2').textContent.trim();
       option.append(widget.querySelector('h2 svg, .home-source-heading svg').cloneNode(true), title, checkbox);
@@ -1147,6 +1248,9 @@
       if (key === 'activity') {
         for (const control of widget.querySelectorAll(activityControlSelector)) control.selectedIndex = 0;
         renderActivity(widget);
+      } else if (key === 'attention') {
+        widget.querySelector('[data-attention-filter]').value = 'all';
+        renderAttention(widget);
       }
     }
     defaultLayouts.set(view.board, keys.map(key => widgets.get(key)));
@@ -1168,22 +1272,28 @@
             control.value = previousOptions[index].value;
           });
           renderActivity(widget);
+        } else if (widget.dataset.widget === 'attention') {
+          replacement.querySelector('[data-attention-filter]').value = content.querySelector('[data-attention-filter]').value;
+          renderAttention(widget);
         }
       }
     }
   }
 
   function usesDashboardDropdown() {
-    return ['below', 'inline-dropdown'].includes(dashboardPage.dataset.dashboardPosition);
+    return dashboardPage.dataset.dashboardPosition === 'inline-dropdown';
   }
 
   function updateDashboardNavigation() {
     dashboardViews.setAttribute('aria-orientation', usesDashboardDropdown() ? 'vertical' : 'horizontal');
-    if (['inline-dropdown', 'inline-tabs'].includes(dashboardPage.dataset.dashboardPosition)) {
-      dashboardToolbarShell.after(continueCard);
-    } else {
-      homeIntroContent.append(continueCard);
+    if (homeIntroContent) {
+      if (dashboardPage.dataset.dashboardPosition === 'switcher') {
+        homeIntroContent.append(headsUp);
+      } else {
+        dashboardToolbarShell.after(headsUp);
+      }
     }
+    renderHeadsUp();
   }
 
   function focusDashboardView(view) {
@@ -1489,13 +1599,25 @@
     return null;
   }
 
+  function showChatComposer() {
+    if (startRow?.hidden) {
+      const view = dashboardViews.querySelector('[data-home-view]:not([data-home-view="team"]):not([hidden])');
+      selectDashboardView(view ?? nowView);
+    }
+    setHomeMode('chat');
+  }
+
   document.addEventListener('change', event => {
     if (event.target.matches(activityControlSelector)) renderActivity(event.target.closest('.home-activity'));
+    if (event.target.matches('[data-attention-filter]')) renderAttention(event.target.closest('[data-home-card="attention"]'));
   });
 
   document.addEventListener('click', event => {
     if (!dashboardNav.contains(event.target)) closeDashboardViewMenu();
-    if (event.target.closest('a[href="#ask-ivy"]')) setHomeMode('chat');
+    for (const menu of quickActions) {
+      if (!menu.contains(event.target) || event.target.closest('.home-menu a')) menu.open = false;
+    }
+    if (event.target.closest('a[href="#ask-ivy"]')) showChatComposer();
     const jump = event.target.closest('a[href="#your-sources"]:not([target])');
     if (jump) {
       const card = showDashboardCard('sources');
@@ -1508,9 +1630,10 @@
     if (!trigger) return;
     if (trigger === editLayout) {
       const editing = workspace.toggleAttribute('data-editing-layout');
-      const label = editing ? 'Done' : 'Edit layout';
+      const label = editing ? 'Save edits' : 'Edit layout';
       trigger.setAttribute('aria-pressed', String(editing));
       trigger.setAttribute('aria-label', label);
+      trigger.querySelector('use').setAttribute('href', editing ? '#home-check' : '#home-layout');
       trigger.querySelector('span').textContent = label;
       editTooltip.textContent = editing ? 'Finish editing the layout.' : 'Move or resize dashboard cards.';
       resetLayout.hidden = !editing;
@@ -1532,6 +1655,7 @@
       if (card) focusDashboardView(dashboardViews.querySelector('[aria-selected="true"]'));
     }
     if (trigger.matches('[data-open-prompts]')) {
+      if (startRow?.hidden) showChatComposer();
       prompts.open = true;
       prompts.querySelector('summary').focus();
     }
@@ -1540,17 +1664,19 @@
       prompts.open = false;
       question.focus();
     }
-    if (trigger === web) web.setAttribute('aria-pressed', String(web.getAttribute('aria-pressed') === 'false'));
+    if (trigger === web) {
+      web.setAttribute('aria-pressed', String(web.getAttribute('aria-pressed') === 'false'));
+      const menu = web.closest('details');
+      if (menu) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    }
     if (trigger.matches('[data-summary]')) {
       const key = trigger.dataset.summary;
-      const item = (dashboardData.cards[key]?.items ?? dashboardData.activity[key])[Number(trigger.dataset.index)];
+      const items = trigger.closest('[data-home-activity]') ? dashboardData.activity[key] : dashboardData.cards[key].items;
+      const item = items[Number(trigger.dataset.index)];
       showDetails(item.title, item.summary, item);
-    }
-    if (trigger.matches('[data-review-age]')) {
-      const { label, items } = dashboardData.reviewAgeGroups[Number(trigger.dataset.reviewAge)];
-      showListDetails(`Review queue · ${label}`, items.length
-        ? 'Open an item to continue its review.'
-        : 'No items are waiting for review in this age group.', [['Waiting for review', items]]);
     }
     if (trigger.matches('[data-team-day]')) {
       const { date, lanes } = dashboardData.teamDays[Number(trigger.dataset.teamDay)];
@@ -1573,6 +1699,14 @@
   });
 
   document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      const menu = event.target.closest('details[name="home-quick-actions"][open]');
+      if (menu) {
+        event.preventDefault();
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    }
     if (event.key === 'Escape') hideDashboardTooltip();
     if (viewDrag && event.key === 'Escape') {
       event.preventDefault();

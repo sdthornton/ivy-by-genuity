@@ -68,14 +68,12 @@
   <header class="review-bar">
     <h1>Home Dashboard Design Review</h1>
     <nav class="review-options" aria-label="Dashboard versions">
-      <a href="home-dashboard.html" target="dashboard-preview" data-preview-layout="standard-wide" aria-current="true">Full Width</a>
-      <a href="home-dashboard.html?layout=standard-chat" target="dashboard-preview" data-preview-layout="standard-chat">Chat Width</a>
+      <a href="home-dashboard-ideas.html" target="dashboard-preview" data-preview-layout="standard-wide" aria-current="true">Full Width</a>
+      <a href="home-dashboard-ideas.html?layout=standard-chat" target="dashboard-preview" data-preview-layout="standard-chat">Chat Width</a>
     </nav>
     <label class="review-picker">
       View
       <select id="review-position" aria-label="Dashboard position">
-        <option value="above">Above the fold</option>
-        <option value="below">Below the fold</option>
         <option value="switcher">Switcher</option>
         <option value="inline-dropdown" selected>Inline with dropdown</option>
         <option value="inline-tabs">Inline with tabs</option>
@@ -88,12 +86,12 @@
         <option value="partial">Partial</option>
       </select>
     </label>
-    <a class="review-open" href="home-dashboard.html" target="_blank" rel="noopener">
+    <a class="review-open" href="home-dashboard-ideas.html" target="_blank" rel="noopener">
       Open full size
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7m0-7-9 9m6 0v6H5V7h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </header>
-  <iframe src="home-dashboard.html" name="dashboard-preview" title="Dashboard preview — Full Width, inline with dropdown"></iframe>
+  <iframe src="home-dashboard-ideas.html" name="dashboard-preview" title="Dashboard preview — Full Width, inline with dropdown"></iframe>
   <script>
     const options = document.querySelector('.review-options');
     const preview = document.querySelector('iframe');
